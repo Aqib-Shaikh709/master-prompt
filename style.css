@@ -1,12 +1,9 @@
-/* ================= COLOR SCHEME (COLOR THEORY) =================
-   Complementary scheme built from the color wheel:
-   - Primary  : #0066ff (Blue)
-   - Complement: #ff6600 (Orange) — directly opposite blue on the wheel
-   - Background : #000000 (Black)
-   - Surface    : #0a0a0a (Near-black card)
-   - Text       : #ffffff (White)
-   - Muted      : #888888 (Grey)
-   This creates maximum vibration and readability while staying brutalist.
+/* ================= DESIGN SYSTEM =================
+   Color theory: Complementary Blue (#0066ff) / Orange (#ff6600)
+   Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64 px
+   Border: 4px main, 2px code blocks
+   Radius: 0 everywhere (brutalist)
+   Fonts: monospace UI + sans-serif headings
 */
 :root {
   --bg: #000000;
@@ -18,21 +15,34 @@
   --text: #ffffff;
   --text-muted: #888888;
   --border: #0066ff;
-  --border-complement: #ff6600;
+  --border-code: #0066ff;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
   --radius: 0 !important;
 }
 
-/* ================= BRUTALIST RESET ================= */
+/* ================= RESET ================= */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border-radius: var(--radius) !important;
+  border-radius: var(--radius);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
@@ -41,49 +51,44 @@ body {
   line-height: 1.4;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--space-24);
 }
 
-/* ================= TYPOGRAPHY SCALE ================= */
-h1 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -2px;
-  line-height: 1.05;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  text-align: left;
-}
-
-h2 {
+/* ================= TYPOGRAPHY ================= */
+h1, h2, h3, .cat-title, .item-title, .logo {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -1px;
-  line-height: 1.1;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
   text-align: left;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
 }
 
 h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
   font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  text-align: left;
+  line-height: 1.2;
 }
 
-p, span, label {
+.logo {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+p, span, label, .cat-desc, .item-desc {
   font-family: "Courier New", Courier, monospace;
   font-size: clamp(0.85rem, 1.5vw, 1rem);
   letter-spacing: 0.2px;
@@ -94,8 +99,8 @@ p, span, label {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 700;
   font-size: clamp(1rem, 2vw, 1.2rem);
-  letter-spacing: -0.3px;
   color: var(--text-muted);
+  letter-spacing: -0.3px;
 }
 
 .btn, .search, .copy-btn, .platform-btn {
@@ -105,32 +110,23 @@ p, span, label {
   letter-spacing: 0.5px;
 }
 
-.logo {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -1px;
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  text-align: left;
-}
-
-.badge, .cat-title, .item-tag, .item-title, .item-desc {
+.cat-tag, .item-tag, .badge {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 900;
   text-transform: uppercase;
   text-align: left;
 }
 
-/* ================= BRUTALIST BUTTONS ================= */
+/* ================= BUTTONS (single design language) ================= */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-8);
   background: var(--bg);
   color: var(--text);
   border: 4px solid var(--border);
-  padding: 14px 22px;
+  padding: var(--space-14) var(--space-22);
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.1s, color 0.1s, border-color 0.1s;
@@ -138,16 +134,14 @@ p, span, label {
 
 .btn:hover {
   background: var(--primary);
-  color: var(--text);
   border-color: var(--primary-glow);
+  color: var(--bg);
 }
 
-.btn:active {
-  transform: translate(2px, 2px);
-}
+.btn:active { transform: translate(2px, 2px); }
 
 .btn.back {
-  padding: 10px 16px;
+  padding: var(--space-10) var(--space-16);
   font-size: 0.85rem;
 }
 
@@ -167,53 +161,43 @@ p, span, label {
   height: 72px;
 }
 
-.logo {
-  color: var(--text);
-}
-
 .logo span {
   color: var(--bg);
   background: var(--primary);
-  padding: 0 6px;
+  padding: 0 var(--space-6);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-16);
 }
 
 .search {
   background: var(--surface);
   color: var(--text);
   border: 4px solid var(--border);
-  padding: 12px 16px;
+  padding: var(--space-12) var(--space-16);
   font-size: clamp(0.85rem, 2vw, 1rem);
   width: 260px;
 }
 
-.search::placeholder {
-  color: var(--text-muted);
-}
-
-.search:focus {
-  outline: none;
-  border-color: var(--primary-glow);
-}
+.search::placeholder { color: var(--text-muted); }
+.search:focus { outline: none; border-color: var(--primary-glow); }
 
 /* ================= HERO ================= */
 .hero {
-  padding: clamp(60px, 10vw, 100px) 0 clamp(50px, 8vw, 80px);
+  padding: var(--space-64) 0 var(--space-48);
   text-align: left;
 }
 
 .hero h1 {
-  margin-bottom: clamp(16px, 3vw, 24px);
+  margin-bottom: var(--space-16);
 }
 
 .sub {
   max-width: 700px;
-  margin: 0 0 clamp(40px, 6vw, 60px);
+  margin: 0 0 var(--space-40);
   display: block;
 }
 
@@ -221,18 +205,18 @@ p, span, label {
 .cat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  gap: var(--space-20);
 }
 
 .cat-card {
   background: var(--surface);
   border: 4px solid var(--border);
-  padding: clamp(24px, 4vw, 32px) clamp(20px, 3vw, 28px);
+  padding: var(--space-24) var(--space-20);
   cursor: pointer;
   transition: background 0.1s, border-color 0.1s, transform 0.1s, color 0.1s;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 .cat-card:hover {
@@ -244,14 +228,23 @@ p, span, label {
 
 .cat-card:hover .cat-title,
 .cat-card:hover .cat-desc,
-.cat-card:hover .cat-count {
+.cat-card:hover .cat-tag {
   color: var(--bg);
+}
+
+.cat-tag {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  align-self: flex-start;
+  /* compact: only the space the text requires */
+  padding: 0;
+  white-space: nowrap;
 }
 
 .cat-title {
   font-size: clamp(1.25rem, 3vw, 1.5rem);
-  margin-bottom: 6px;
-  display: block;
+  margin-bottom: var(--space-6);
 }
 
 .cat-desc {
@@ -259,20 +252,15 @@ p, span, label {
   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   font-weight: 700;
   line-height: 1.4;
-}
-
-.cat-count {
-  margin-top: auto;
-  font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-  color: var(--text-muted);
+  margin-bottom: auto;
 }
 
 /* ================= DETAIL SCREEN ================= */
 .detail-container {
   max-width: 900px;
   margin: 0 auto;
-  padding-top: clamp(32px, 6vw, 48px);
-  padding-bottom: clamp(60px, 10vw, 100px);
+  padding-top: var(--space-32);
+  padding-bottom: var(--space-64);
 }
 
 .detail-header {
@@ -280,10 +268,10 @@ p, span, label {
   align-items: center;
   justify-content: space-between;
   border-bottom: 4px solid var(--border);
-  padding-bottom: clamp(16px, 3vw, 24px);
-  margin-bottom: clamp(32px, 5vw, 48px);
+  padding-bottom: var(--space-16);
+  margin-bottom: var(--space-32);
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--space-16);
 }
 
 .detail-header h2 {
@@ -294,30 +282,32 @@ p, span, label {
   background: var(--primary);
   color: var(--bg);
   font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-  padding: 6px 14px;
+  padding: var(--space-6) var(--space-14);
   text-align: center;
+  /* compact badge */
+  white-space: nowrap;
 }
 
 .detail-search {
   width: 100%;
   max-width: 400px;
-  margin-top: clamp(12px, 2vw, 16px);
+  margin-top: var(--space-12);
 }
 
-/* ================= ITEM CARDS ================= */
+/* ================= ITEM GRID ================= */
 .item-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 24px;
+  gap: var(--space-24);
 }
 
 .item-card {
   background: var(--surface);
   border: 4px solid var(--border);
-  padding: clamp(20px, 3vw, 24px);
+  padding: var(--space-20);
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 2vw, 14px);
+  gap: var(--space-14);
   transition: background 0.1s, transform 0.1s, border-color 0.1s;
   position: relative;
   overflow: hidden;
@@ -334,6 +324,8 @@ p, span, label {
   color: var(--complement);
   letter-spacing: 1px;
   align-self: flex-start;
+  padding: 0;
+  white-space: nowrap;
 }
 
 .item-title {
@@ -349,50 +341,49 @@ p, span, label {
   line-height: 1.4;
 }
 
-/* Full prompt / command block */
+/* Code block */
 .code-block {
   background: var(--bg);
-  border: 2px solid var(--border);
-  padding: clamp(14px, 2vw, 16px);
+  border: 2px solid var(--border-code);
+  padding: var(--space-16);
   font-family: "Courier New", Courier, monospace;
   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   white-space: pre-wrap;
   word-break: break-all;
   color: var(--text);
   position: relative;
-  margin-bottom: clamp(10px, 2vw, 12px);
+  margin-bottom: var(--space-12);
 }
 
 .copy-btn {
   position: absolute;
-  top: clamp(10px, 2vw, 12px);
-  right: clamp(10px, 2vw, 14px);
+  top: var(--space-12);
+  right: var(--space-14);
   background: var(--complement);
   color: var(--bg);
   border: none;
-  padding: clamp(6px, 1vw, 8px) clamp(12px, 2vw, 16px);
+  padding: var(--space-6) var(--space-12);
   font-size: clamp(0.7rem, 1.5vw, 0.8rem);
   cursor: pointer;
-  align-self: flex-start;
 }
 
 .copy-btn:hover {
   background: var(--complement-glow);
   border: 2px solid var(--bg);
-  padding: calc(clamp(6px, 1vw, 8px) - 2px) calc(clamp(12px, 2vw, 16px) - 2px);
+  padding: calc(var(--space-6) - 2px) calc(var(--space-12) - 2px);
 }
 
 .item-actions {
   display: flex;
-  gap: clamp(8px, 1.5vw, 10px);
-  margin-top: clamp(6px, 1vw, 8px);
+  gap: var(--space-10);
+  margin-top: var(--space-8);
 }
 
 .platform-btn {
   background: var(--bg);
   color: var(--text);
   border: 3px solid var(--border);
-  padding: clamp(8px, 1.5vw, 10px) clamp(14px, 2vw, 16px);
+  padding: var(--space-10) var(--space-16);
   font-size: clamp(0.7rem, 1.5vw, 0.8rem);
   cursor: pointer;
   flex: 1;
@@ -409,25 +400,23 @@ p, span, label {
 .empty {
   grid-column: 1 / -1;
   text-align: center;
-  padding: clamp(60px, 10vw, 80px) 20px;
+  padding: var(--space-64) 20px;
   color: var(--text-muted);
 }
 
 /* Hidden utility */
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 /* Toast */
 #toast {
   position: fixed;
-  bottom: clamp(30px, 5vw, 40px);
+  bottom: var(--space-32);
   left: 50%;
   transform: translateX(-50%);
   background: var(--complement);
   color: var(--bg);
   border: 4px solid var(--bg);
-  padding: clamp(12px, 2vw, 16px) clamp(24px, 4vw, 32px);
+  padding: var(--space-12) var(--space-24);
   font-size: clamp(0.9rem, 2vw, 1rem);
   opacity: 0;
   pointer-events: none;
@@ -435,14 +424,12 @@ p, span, label {
   z-index: 100;
 }
 
-#toast.show {
-  opacity: 1;
-}
+#toast.show { opacity: 1; }
 
 /* Footer */
 .footer {
   border-top: 4px solid var(--border);
-  padding: clamp(32px, 5vw, 48px) 0;
+  padding: var(--space-32) 0;
   text-align: center;
   color: var(--text-muted);
   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
@@ -452,23 +439,10 @@ p, span, label {
 
 /* Responsive */
 @media (max-width: 640px) {
-  .nav-actions {
-    gap: 10px;
-  }
-  .search {
-    width: 170px;
-  }
-  .hero {
-    padding: clamp(50px, 8vw, 80px) 0 clamp(40px, 6vw, 60px);
-  }
-  .detail-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .item-grid {
-    grid-template-columns: 1fr;
-  }
-  .cat-grid {
-    grid-template-columns: 1fr;
-  }
+  .nav-actions { gap: var(--space-10); }
+  .search { width: 170px; }
+  .hero { padding: var(--space-56) 0 var(--space-40); }
+  .detail-header { flex-direction: column; align-items: flex-start; }
+  .item-grid { grid-template-columns: 1fr; }
+  .cat-grid { grid-template-columns: 1fr; }
 }

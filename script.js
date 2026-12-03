@@ -2,32 +2,32 @@ const CATEGORIES = [
   {
     id: "ai-image",
     title: "AI Image Prompts",
-    desc: "Full prompts you can paste into Midjourney, Stable Diffusion, DALL-E, Leonardo, or any AI image generator.",
-    color: "#ffff00",
+    desc: "Copy-paste prompts for Midjourney, Stable Diffusion, DALL-E, Leonardo, or any AI image generator.",
+    itemCount: 0,
   },
   {
     id: "ai-text",
     title: "AI Text Prompts",
     desc: "Prompts for ChatGPT, Claude, Llama, or any LLM — writing, coding, summarizing, roleplay.",
-    color: "#ffff00",
+    itemCount: 0,
   },
   {
     id: "terminal",
     title: "Terminal Commands",
-    desc: "Raw shell commands for curl, ffmpeg, tar, chmod, and general terminal use on Linux/macOS/WSL.",
-    color: "#ffff00",
+    desc: "Raw shell commands for curl, ffmpeg, tar, chmod, and general terminal use.",
+    itemCount: 0,
   },
   {
     id: "git",
     title: "Git Commands",
-    desc: "Essential git commands for init, clone, commit, push, pull, branches, and history.",
-    color: "#ffff00",
+    desc: "Essential git workflows — init, clone, commit, push, pull, branches, history.",
+    itemCount: 0,
   },
   {
     id: "dev",
     title: "Dev & Server",
     desc: "npm, python, docker, and general development one-liners.",
-    color: "#ffff00",
+    itemCount: 0,
   },
 ];
 
@@ -36,13 +36,13 @@ const ITEMS = {
     {
       title: "Photorealistic Portrait",
       code: "photorealistic portrait of a person, 85mm lens, f/1.8, soft natural lighting, shallow depth of field, highly detailed skin texture, cinematic color grading, 8k, masterpiece --ar 4:5 --style raw",
-      desc: "Use for lifelike human portraits with camera-lens realism.",
+      desc: "Lifelike human portrait with camera-lens realism.",
       platform: "Any AI image generator",
     },
     {
       title: "Cyberpunk Cityscape",
       code: "cyberpunk cityscape at night, neon signs, rain-slicked streets, volumetric fog, wide angle, cinematic lighting, trending on artstation, hyper-detailed, futuristic --ar 16:9",
-      desc: "Neon-lit dystopian urban scenes.",
+      desc: "Neon-lit dystopian urban scene.",
       platform: "Any AI image generator",
     },
     {
@@ -69,7 +69,7 @@ const ITEMS = {
       title: "Explain Like I'm 5",
       code: "Explain [TOPIC] like I'm 5 years old. Use simple analogies, avoid jargon, and keep it under 200 words.",
       desc: "Break down any complex topic into simple terms.",
-      platform: "Any LLM (ChatGPT, Claude, Llama, etc.)",
+      platform: "Any LLM",
     },
     {
       title: "Professional Email",
@@ -90,7 +90,7 @@ const ITEMS = {
       platform: "Any LLM",
     },
     {
-      title: "Roleplay Interviewer",
+      title: "Interview Practice",
       code: "Act as a senior [ROLE] interviewer. Ask me one interview question at a time, wait for my answer, then give feedback before moving to the next question. Start with the first question.",
       desc: "Practice job interviews with an AI.",
       platform: "Any LLM",
@@ -100,50 +100,44 @@ const ITEMS = {
     {
       title: "Check HTTP Headers",
       code: "curl -I https://example.com",
-      desc: "View the HTTP response headers of any website without downloading the body.",
-      platform: "Terminal / Command Line",
+      desc: "View HTTP response headers without downloading the body.",
+      platform: "Terminal",
     },
     {
       title: "POST JSON to API",
       code: "curl -X POST -H \"Content-Type: application/json\" -d '{\"key\":\"value\"}' https://api.example.com/endpoint",
-      desc: "Send JSON data to any API endpoint from the terminal.",
-      platform: "Terminal / Command Line",
+      desc: "Send JSON data to any API endpoint.",
+      platform: "Terminal",
     },
     {
       title: "Download a File",
       code: "curl -O https://example.com/file.zip",
-      desc: "Download a file from any URL and save it with the original name.",
-      platform: "Terminal / Command Line",
+      desc: "Download a file from any URL.",
+      platform: "Terminal",
     },
     {
       title: "Resize Video to 720p",
       code: "ffmpeg -i input.mp4 -vf \"scale=1280:720\" output.mp4",
-      desc: "Resize any video file to 720p resolution.",
-      platform: "Terminal (ffmpeg)",
+      desc: "Scale any video to 720p resolution.",
+      platform: "ffmpeg",
     },
     {
       title: "Extract Audio from Video",
       code: "ffmpeg -i input.mp4 -vn output.mp3",
-      desc: "Pull the audio track out of any video file.",
-      platform: "Terminal (ffmpeg)",
+      desc: "Pull the audio track out of a video file.",
+      platform: "ffmpeg",
     },
     {
       title: "Compress a Folder",
       code: "tar -czvf archive.tar.gz /path/to/folder",
-      desc: "Compress any directory into a .tar.gz archive.",
-      platform: "Terminal / Command Line",
+      desc: "Compress a directory into a .tar.gz archive.",
+      platform: "Terminal",
     },
     {
       title: "Make Script Executable",
       code: "chmod +x script.sh",
-      desc: "Give execute permissions to any shell script.",
-      platform: "Terminal / Command Line",
-    },
-    {
-      title: "Find Large Files",
-      code: "du -ah . | sort -rh | head -20",
-      desc: "List the 20 largest files/folders in the current directory.",
-      platform: "Terminal / Command Line",
+      desc: "Give execute permissions to a shell script.",
+      platform: "Terminal",
     },
   ],
   git: [
@@ -151,81 +145,75 @@ const ITEMS = {
       title: "Initialize Repository",
       code: "git init",
       desc: "Start a new git repository in the current folder.",
-      platform: "Git (Terminal)",
+      platform: "Git",
     },
     {
       title: "Clone Repository",
       code: "git clone https://github.com/user/repo.git",
-      desc: "Download a copy of any remote repository to your machine.",
-      platform: "Git (Terminal)",
+      desc: "Download a copy of any remote repository.",
+      platform: "Git",
     },
     {
       title: "Stage and Commit",
       code: "git add . && git commit -m \"descriptive commit message\"",
-      desc: "Stage all changes and create a commit in one line.",
-      platform: "Git (Terminal)",
+      desc: "Stage all changes and commit in one line.",
+      platform: "Git",
     },
     {
       title: "Push to Remote",
       code: "git push origin main",
-      desc: "Upload local commits to the remote repository (change 'main' to your branch).",
-      platform: "Git (Terminal)",
+      desc: "Upload local commits to the remote repository.",
+      platform: "Git",
     },
     {
       title: "Pull Latest Changes",
       code: "git pull origin main",
-      desc: "Fetch and merge the latest changes from the remote branch.",
-      platform: "Git (Terminal)",
+      desc: "Fetch and merge latest changes from remote.",
+      platform: "Git",
     },
     {
       title: "List All Branches",
       code: "git branch -a",
-      desc: "Show every local and remote branch in the repository.",
-      platform: "Git (Terminal)",
+      desc: "Show every local and remote branch.",
+      platform: "Git",
     },
     {
       title: "View Recent History",
       code: "git log --oneline -10",
-      desc: "Display the last 10 commit messages in a compact format.",
-      platform: "Git (Terminal)",
-    },
-    {
-      title: "Undo Last Commit (keep changes)",
-      code: "git reset --soft HEAD~1",
-      desc: "Uncommit the last commit but keep all changes staged for editing.",
-      platform: "Git (Terminal)",
+      desc: "Display the last 10 commit messages.",
+      platform: "Git",
     },
   ],
   dev: [
     {
       title: "Install npm Package",
       code: "npm install <package-name>",
-      desc: "Install any package from the npm registry into your project.",
-      platform: "Terminal (npm)",
+      desc: "Install any package from the npm registry.",
+      platform: "npm",
     },
     {
       title: "Local Web Server",
       code: "python3 -m http.server 8000",
-      desc: "Start a simple HTTP server in the current folder on port 8000.",
-      platform: "Terminal (Python)",
+      desc: "Start a simple HTTP server on port 8000.",
+      platform: "Python",
     },
     {
       title: "Run Docker Container",
       code: "docker run -it --rm <image-name>",
-      desc: "Run any Docker image interactively and remove it after exit.",
-      platform: "Terminal (Docker)",
+      desc: "Run any Docker image interactively.",
+      platform: "Docker",
     },
     {
       title: "Check Port Usage",
       code: "lsof -i :3000",
-      desc: "See which process is using port 3000 (macOS/Linux).",
-      platform: "Terminal / Command Line",
+      desc: "See which process uses port 3000.",
+      platform: "Terminal",
     },
     {
       title: "Kill Process on Port",
       code: "kill -9 $(lsof -t -i:3000)",
-      desc: "Force-kill whatever process is occupying port 3000.",
-      platform: "Terminal / Command Line",
+      desc: "Force-kill the process on port 3000.",
+      platform: "Terminal",
     },
   ],
 };
@@ -242,37 +230,38 @@ const search = document.getElementById("search");
 const themeToggle = document.getElementById("theme-toggle");
 const toast = document.getElementById("toast");
 
-let currentCategoryId = null;
-let currentDetailQuery = "";
+// Populate category counts
+CATEGORIES.forEach((cat) => {
+  cat.itemCount = (ITEMS[cat.id] || []).length;
+});
 
 function renderHome() {
   catGrid.innerHTML = "";
-  let filtered = CATEGORIES;
   const q = search.value.toLowerCase().trim();
-  if (q) {
-    filtered = CATEGORIES.filter(
-      (c) => c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)
-    );
-  }
+  const filtered = CATEGORIES.filter(
+    (c) =>
+      c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)
+  );
 
   filtered.forEach((cat) => {
-    const itemCount = (ITEMS[cat.id] || []).length;
     const card = document.createElement("article");
     card.className = "cat-card";
     card.innerHTML = `
-      <span class="cat-title">${escapeHtml(cat.title)}</span>
-      <span class="cat-desc">${escapeHtml(cat.desc)}</span>
-      <span class="cat-count">${itemCount} items</span>
+      <span class="cat-tag">${escapeHtml(cat.itemCount)} items</span>
+      <h3 class="cat-title">${escapeHtml(cat.title)}</h3>
+      <p class="cat-desc">${escapeHtml(cat.desc)}</p>
     `;
     card.addEventListener("click", () => openDetail(cat.id));
     catGrid.appendChild(card);
   });
 }
 
+let detailCategoryId = null;
+let currentDetailQuery = "";
+
 function openDetail(categoryId) {
-  currentCategoryId = categoryId;
-  const cat = CATEGORIES.find((c) => c.id === categoryId);
-  detailTitle.textContent = cat.title;
+  detailCategoryId = categoryId;
+  detailTitle.textContent = CATEGORIES.find((c) => c.id === categoryId).title;
   currentDetailQuery = "";
   detailSearch.value = "";
   renderDetail();
@@ -285,8 +274,7 @@ function openDetail(categoryId) {
 
 function renderDetail() {
   itemGrid.innerHTML = "";
-  const cat = CATEGORIES.find((c) => c.id === currentCategoryId);
-  const items = (ITEMS[currentCategoryId] || []).filter((item) => {
+  const items = (ITEMS[detailCategoryId] || []).filter((item) => {
     const q = currentDetailQuery.toLowerCase();
     if (!q) return true;
     return (
@@ -335,7 +323,6 @@ function copyToClipboard(text) {
   });
 }
 
-// Navigation
 backBtn.addEventListener("click", () => {
   detailView.classList.add("hidden");
   detailView.classList.remove("active");
@@ -344,14 +331,12 @@ backBtn.addEventListener("click", () => {
   window.scrollTo(0, 0);
 });
 
-// Search
 search.addEventListener("input", renderHome);
 detailSearch.addEventListener("input", (e) => {
   currentDetailQuery = e.target.value.toLowerCase().trim();
   renderDetail();
 });
 
-// Copy delegation
 itemGrid.addEventListener("click", (e) => {
   const btn = e.target.closest(".copy-btn");
   if (btn) {
@@ -359,10 +344,8 @@ itemGrid.addEventListener("click", (e) => {
   }
 });
 
-// Theme toggle (inverted brutalist)
 themeToggle.addEventListener("click", () => {
   const isDark = document.documentElement.classList.toggle("dark");
-  // In dark mode, swap to white background / black text for contrast play
   if (isDark) {
     document.body.style.background = "#ffffff";
     document.body.style.color = "#000000";
