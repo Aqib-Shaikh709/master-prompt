@@ -1,469 +1,323 @@
-const TOOLS = [
+const CATEGORIES = [
   {
-    id: 1,
-    category: "trending",
-    title: "Midjourney",
-    desc: "Leading AI image generator via Discord. Create stunning visuals from text prompts.",
-    tags: ["AI", "Image", "Discord"],
-    url: "https://midjourney.com",
-    details: {
-      sections: [
-        {
-          type: "prompts",
-          title: "Prompts",
-          items: [
-            { title: "/imagine", desc: "Generate images from text", effect: "Creates an initial grid of 4 images from your text description." },
-            { title: "/blend", desc: "Merge 2–5 images", effect: "Blends multiple uploaded images into one new composition." },
-            { title: "/describe", desc: "Image to prompt", effect: "Upload an image to get 4 text prompt suggestions based on it." },
-            { title: "/settings", desc: "Model preferences", effect: "Adjust model version, style, quality, and public mode." },
-          ],
-        },
-        {
-          type: "hacks",
-          title: "Pro Hacks",
-          items: [
-            { title: "Aspect ratio", desc: "Add --ar 16:9 or --ar 3:2", effect: "Changes the shape of generated images (cinematic, portrait, square)." },
-            { title: "Stylize", desc: "Add --s 50 to --s 1000", effect: "Controls how artistic vs. literal the result is. Low = literal, high = artistic." },
-            { title: "Chaos", desc: "Add --c 0 to --c 100", effect: "Higher chaos = more unexpected, varied results per grid." },
-            { title: "Seed", desc: "Add --seed <number>", effect: "Reproduces similar results across runs using the same seed." },
-          ],
-        },
-      ],
-    },
+    id: "ai-image",
+    title: "AI Image Prompts",
+    desc: "Full prompts you can paste into Midjourney, Stable Diffusion, DALL-E, Leonardo, or any AI image generator.",
+    color: "#ffff00",
   },
   {
-    id: 2,
-    category: "ai-photo",
-    title: "Leonardo.ai",
-    desc: "Free AI art and image generator with canvas editor and model training.",
-    tags: ["AI", "Photo", "Free Tier"],
-    url: "https://leonardo.ai",
-    details: {
-      sections: [
-        {
-          type: "prompts",
-          title: "Prompt Styles",
-          items: [
-            { title: "Photorealistic", desc: "8k, photorealistic, cinematic lighting, highly detailed", effect: "Produces lifelike photos with real-world lighting and textures." },
-            { title: "3D Render", desc: "3D render, octane render, unreal engine 5, trending on artstation", effect: "Gives a polished CGI/animated movie look." },
-            { title: "Anime", desc: "anime style, cel shaded, vibrant colors, detailed line art", effect: "Generates Japanese anime/manga style characters." },
-            { title: "Cyberpunk", desc: "cyberpunk, neon lights, futuristic city, synthwave", effect: "Adds neon-lit dystopian sci-fi aesthetics." },
-          ],
-        },
-        {
-          type: "hacks",
-          title: "Pro Hacks",
-          items: [
-            { title: "Canvas Editor", desc: "Use AI Canvas to inpaint/outpaint", effect: "Paint over parts of an image to regenerate them or expand the canvas beyond edges." },
-            { title: "Negative Prompt", desc: "Add what you don't want in the negative field", effect: "Removes unwanted elements like blurry faces, extra fingers, or text." },
-            { title: "Model Selection", desc: "Switch between Leonardo Diffusion, Absolute Reality, etc.", effect: "Each model leans toward different styles (artistic vs photoreal)." },
-            { title: "Alchemy", desc: "Enable Alchemy for higher coherence", effect: "Improves prompt adherence and image quality at higher resolution." },
-          ],
-        },
-      ],
-    },
+    id: "ai-text",
+    title: "AI Text Prompts",
+    desc: "Prompts for ChatGPT, Claude, Llama, or any LLM — writing, coding, summarizing, roleplay.",
+    color: "#ffff00",
   },
   {
-    id: 3,
-    category: "ai-photo",
-    title: "Bing Image Creator",
-    desc: "Microsoft's DALL-E 3 powered image generator, free with a Microsoft account.",
-    tags: ["DALL-E 3", "Microsoft", "Free"],
-    url: "https://www.bing.com/images/create",
-    details: {
-      sections: [
-        {
-          type: "prompts",
-          title: "Prompt Styles",
-          items: [
-            { title: "Disney/Pixar", desc: "Disney Pixar style 3D animation, cute character, big expressive eyes", effect: "Creates friendly, rounded 3D animated characters." },
-            { title: "Oil Painting", desc: "oil painting on canvas, thick brushstrokes, impressionist", effect: "Makes images look like traditional oil paintings." },
-            { title: "Cyberpunk", desc: "cyberpunk cityscape, neon, rain, futuristic", effect: "Generates neon-lit futuristic urban scenes." },
-            { title: "Studio Ghibli", desc: "Studio Ghibli style, hand-drawn, lush nature, whimsical", effect: "Mimics the soft, magical anime film aesthetic." },
-          ],
-        },
-        {
-          type: "tips",
-          title: "Tips",
-          items: [
-            { title: "Be specific", desc: "Mention lighting, mood, camera angle, and time of day", effect: "More control over the final look and atmosphere." },
-            { title: "Aspect ratio", desc: "Ask for square, wide, or portrait in the prompt", effect: "Changes image dimensions for social media or wallpapers." },
-            { title: "Boosts", desc: "Use Microsoft Rewards boosts for faster generation", effect: "Skips the queue and generates images immediately." },
-          ],
-        },
-      ],
-    },
+    id: "terminal",
+    title: "Terminal Commands",
+    desc: "Raw shell commands for curl, ffmpeg, tar, chmod, and general terminal use on Linux/macOS/WSL.",
+    color: "#ffff00",
   },
   {
-    id: 4,
-    category: "editing",
-    title: "Photopea",
-    desc: "Free online Photoshop alternative. Edit PSD, AI, Sketch, XD, and more in the browser.",
-    tags: ["Photo", "Editor", "PSD"],
-    url: "https://www.photopea.com",
-    details: {
-      sections: [
-        {
-          type: "commands",
-          title: "Keyboard Shortcuts",
-          items: [
-            { title: "Ctrl + J", desc: "Duplicate layer", effect: "Creates a copy of the selected layer." },
-            { title: "Ctrl + T", desc: "Free Transform", effect: "Scale, rotate, skew, or distort the selected layer." },
-            { title: "Ctrl + Shift + U", desc: "Desaturate", effect: "Removes all color from the selection (grayscale)." },
-            { title: "Ctrl + Alt + Shift + S", desc: "Export for Web", effect: "Optimizes and exports images for the web." },
-            { title: "Ctrl + Z", desc: "Undo / Ctrl + Alt + Z Step Back", effect: "Reverts the last action or multiple history steps." },
-          ],
-        },
-        {
-          type: "hacks",
-          title: "Editing Hacks",
-          items: [
-            { title: "Remove background", desc: "Use Select > Subject, then add layer mask", effect: "Isolates the main subject and hides the background." },
-            { title: "Color grading", desc: "Image > Adjustments > Color Lookup / Gradient Map", effect: "Applies cinematic color tones to the whole photo." },
-            { title: "Sharpen", desc: "Filter > Sharpen > Unsharp Mask", effect: "Increases edge contrast to make details pop." },
-            { title: "Spot healing", desc: "Spot Healing Brush tool (J)", effect: "Removes blemishes, dust, or small unwanted objects." },
-          ],
-        },
-      ],
-    },
+    id: "git",
+    title: "Git Commands",
+    desc: "Essential git commands for init, clone, commit, push, pull, branches, and history.",
+    color: "#ffff00",
   },
   {
-    id: 5,
-    category: "editing",
-    title: "Remove.bg",
-    desc: "Remove image backgrounds automatically in seconds, free for standard resolution.",
-    tags: ["Background", "Editor"],
-    url: "https://www.remove.bg",
-    details: {
-      sections: [
-        {
-          type: "hacks",
-          title: "Editing Hacks",
-          items: [
-            { title: "Erase/Restore", desc: "Use the brush tools after auto-removal", effect: "Manually bring back parts of the subject or clean edges." },
-            { title: "New background", desc: "Click 'Edit' to add a color or image behind the subject", effect: "Instantly places your subject on a new background." },
-            { title: "HD download", desc: "Create a free account for high-resolution downloads", effect: "Get full-quality transparent PNGs without watermarks." },
-            { title: "Batch via API", desc: "Use the free API tier for automation", effect: "Remove backgrounds from many images programmatically." },
-          ],
-        },
-        {
-          type: "tips",
-          title: "Tips",
-          items: [
-            { title: "High contrast edges", desc: "Works best when subject contrasts with background", effect: "Cleaner cutouts with less manual fixing needed." },
-            { title: "Hair and fur", desc: "Use the restore brush on fine hair edges", effect: "Keeps delicate details instead of cutting them off." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 6,
-    category: "dev",
-    title: "GitHub Copilot",
-    desc: "AI pair programmer that helps you write code faster inside your editor.",
-    tags: ["AI", "Coding", "Extension"],
-    url: "https://github.com/features/copilot",
-    details: {
-      sections: [
-        {
-          type: "commands",
-          title: "Chat Commands",
-          items: [
-            { title: "/explain", desc: "Explain selected code", effect: "Breaks down what a code block does in plain language." },
-            { title: "/fix", desc: "Fix errors in code", effect: "Suggests corrections for bugs or compiler/runtime errors." },
-            { title: "/test", desc: "Generate unit tests", effect: "Writes test cases for the selected function or module." },
-            { title: "/doc", desc: "Add documentation", effect: "Inserts comments and docstrings for functions and classes." },
-          ],
-        },
-        {
-          type: "tips",
-          title: "Tips",
-          items: [
-            { title: "Inline chat", desc: "Press Ctrl+I (or Cmd+I) in VS Code", effect: "Edit code directly in place with natural language instructions." },
-            { title: "Reference files", desc: "Type #filename in chat", effect: "Lets Copilot look at specific files for context." },
-            { title: "Iterate", desc: "Ask follow-up questions in the same chat", effect: "Refines suggestions without restarting the conversation." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 7,
-    category: "dev",
-    title: "VS Code",
-    desc: "Free, open-source code editor from Microsoft with a massive extension ecosystem.",
-    tags: ["Editor", "IDE", "Free"],
-    url: "https://code.visualstudio.com",
-    details: {
-      sections: [
-        {
-          type: "commands",
-          title: "Essential Shortcuts",
-          items: [
-            { title: "Ctrl + P", desc: "Quick Open file", effect: "Instantly jump to any file in your project." },
-            { title: "Ctrl + Shift + P", desc: "Command Palette", effect: "Access every VS Code command by name." },
-            { title: "Ctrl + `/", desc: "Toggle integrated terminal", effect: "Opens/closes a terminal inside the editor." },
-            { title: "Ctrl + D", desc: "Add selection to next occurrence", effect: "Selects multiple identical words for simultaneous editing." },
-            { title: "Alt + Shift + F", desc: "Format document", effect: "Auto-formats your code according to installed formatters." },
-          ],
-        },
-        {
-          type: "hacks",
-          title: "Pro Hacks",
-          items: [
-            { title: "Multi-cursor", desc: "Alt + Click to add cursors", effect: "Edit multiple lines at once in different places." },
-            { title: "Zen Mode", desc: "Ctrl + K Z", effect: "Hides all UI except the editor for distraction-free coding." },
-            { title: "Live Share", desc: "Install the Live Share extension", effect: "Collaborate on code in real time with teammates." },
-            { title: "Snippets", desc: "Create custom snippets in User Snippets", effect: "Insert boilerplate code with short abbreviations." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 8,
-    category: "dev",
-    title: "Stack Overflow",
-    desc: "The largest developer community for Q&A on programming and tech issues.",
-    tags: ["Q&A", "Community", "Dev"],
-    url: "https://stackoverflow.com",
-    details: {
-      sections: [
-        {
-          type: "tips",
-          title: "Search & Asking Tips",
-          items: [
-            { title: "Search operators", desc: "Use [tag] keyword, is:question, is:accepted", effect: "Filters results to relevant, solved questions only." },
-            { title: "Minimal reproducible example", desc: "Include code, expected vs actual output", effect: "Increases chances of getting fast, accurate answers." },
-            { title: "Bounties", desc: "Offer reputation for hard questions", effect: "Attracts more expert attention to your question." },
-            { title: "Duplicate search", desc: "Search before posting", effect: "Most common errors already have answers." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 9,
-    category: "terminal",
-    title: "curl",
-    desc: "Transfer data to/from a server. Great for testing APIs and downloading files.",
-    tags: ["Command", "Network", "Built-in"],
-    url: "https://curl.se",
-    details: {
-      sections: [
-        {
-          type: "commands",
-          title: "Common Commands",
-          items: [
-            { title: "curl -O <url>", desc: "Download a file", effect: "Saves the remote file locally with the same name." },
-            { title: "curl -I <url>", desc: "Fetch headers only", effect: "Shows HTTP response headers without downloading the body." },
-            { title: "curl -d 'data' <url>", desc: "POST data", effect: "Sends data to a server (form submission/API)." },
-            { title: "curl -H 'Authorization: Bearer <token>'", desc: "Add auth header", effect: "Authenticates requests to protected APIs." },
-            { title: "curl -L <url>", desc: "Follow redirects", effect: "Automatically follows HTTP 301/302 redirects." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 10,
-    category: "terminal",
-    title: "ffmpeg",
-    desc: "The Swiss Army knife for audio and video processing from the command line.",
-    tags: ["Video", "Audio", "CLI"],
-    url: "https://ffmpeg.org",
-    details: {
-      sections: [
-        {
-          type: "commands",
-          title: "Common Commands",
-          items: [
-            { title: "ffmpeg -i input.mp4 output.avi", desc: "Convert format", effect: "Changes the container/codec of a video file." },
-            { title: "ffmpeg -i input.mp4 -vf scale=1280:720 output.mp4", desc: "Resize video", effect: "Scales video to 720p resolution." },
-            { title: "ffmpeg -i video.mp4 -vn output.mp3", desc: "Extract audio", effect: "Pulls the audio track out of a video file." },
-            { title: "ffmpeg -i input.gif -vf fps=10,scale=320:-1 output.gif", desc: "Optimize GIF", effect: "Reduces GIF size while keeping frame rate." },
-            { title: "ffmpeg -i input.mkv -c copy output.mp4", desc: "Remux without re-encoding", effect: "Changes container quickly with zero quality loss." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 11,
-    category: "terminal",
-    title: "htop",
-    desc: "Interactive process viewer and system monitor for Linux terminals.",
-    tags: ["Monitor", "Linux", "CLI"],
-    url: "https://htop.dev",
-    details: {
-      sections: [
-        {
-          type: "commands",
-          title: "Key Controls",
-          items: [
-            { title: "F1 / h", desc: "Help / quit help", effect: "Shows or hides the help screen." },
-            { title: "F2 / S", desc: "Setup", effect: "Opens configuration and display options." },
-            { title: "F3 / /", desc: "Search process", effect: "Searches the process list by name." },
-            { title: "F4 / \\", desc: "Filter process", effect: "Shows only processes matching your filter." },
-            { title: "F5 / t", desc: "Tree view", effect: "Displays processes in a parent-child hierarchy." },
-            { title: "F6", desc: "Sort by column", effect: "Cycles sort order (CPU, memory, PID, etc.)." },
-            { title: "F7 / F8", desc: "Nice adjust", effect: "Decreases/increases process priority." },
-            { title: "F9 / k", desc: "Kill process", effect: "Sends a signal to terminate the selected process." },
-            { title: "F10 / q", desc: "Quit", effect: "Exits htop." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 12,
-    category: "trending",
-    title: "Stable Diffusion",
-    desc: "Open-source text-to-image model you can run locally or in the cloud.",
-    tags: ["AI", "Open Source", "Local"],
-    url: "https://stability.ai",
-    details: {
-      sections: [
-        {
-          type: "prompts",
-          title: "Prompt Engineering",
-          items: [
-            { title: "Subject", desc: "A cybernetic samurai, neon armor, cinematic", effect: "Defines the main subject and core visual elements." },
-            { title: "Medium", desc: "oil painting / photograph / 3D render", effect: "Sets the artistic style and visual texture." },
-            { title: "Lighting", desc: "volumetric lighting, golden hour, rim light", effect: "Controls how light interacts with the subject." },
-            { title: "Quality boosters", desc: "8k, highly detailed, masterpiece, trending on artstation", effect: "Pushes the model toward higher-fidelity output." },
-          ],
-        },
-        {
-          type: "tips",
-          title: "Parameters",
-          items: [
-            { title: "Negative prompt", desc: "ugly, blurry, low quality, extra fingers", effect: "Tells the model what to avoid in the output." },
-            { title: "Steps", desc: "20–50 sampling steps", effect: "More steps usually mean more detail, but slower generation." },
-            { title: "CFG Scale", desc: "7–12 prompt adherence", effect: "Higher = follows prompt more strictly; too high = overcooked." },
-            { title: "Seed", desc: "Fixed number for reproducibility", effect: "Lets you regenerate nearly identical images." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 13,
-    category: "ai-photo",
-    title: "Craiyon",
-    desc: "Formerly DALL-E Mini — a simple, free AI image generator in your browser.",
-    tags: ["AI", "Free", "Browser"],
-    url: "https://www.craiyon.com",
-    details: {
-      sections: [
-        {
-          type: "prompts",
-          title: "Prompt Styles",
-          items: [
-            { title: "Drawing", desc: "pencil sketch, crayon drawing, doodle", effect: "Makes output look hand-drawn or childlike." },
-            { title: "Photo", desc: "photograph, realistic, camera shot", effect: "Attempts a real-world photographic look." },
-            { title: "Art", desc: "digital art, painting, illustration", effect: "Stylizes output as digital artwork." },
-            { title: "None", desc: "just the subject word", effect: "Lets Craiyon choose its own random interpretation." },
-          ],
-        },
-        {
-          type: "tips",
-          title: "Tips",
-          items: [
-            { title: "Simple phrases", desc: "Craiyon works best with short, direct descriptions", effect: "Avoids confusing the smaller model with complex prompt grammar." },
-            { title: "Multiple images", desc: "It returns a 3×3 grid", effect: "Pick the best one and upscale or reroll." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 14,
-    category: "editing",
-    title: "Canva",
-    desc: "Easy online design tool for social media, presentations, and photo editing.",
-    tags: ["Design", "Templates", "Free Tier"],
-    url: "https://www.canva.com",
-    details: {
-      sections: [
-        {
-          type: "hacks",
-          title: "Design Hacks",
-          items: [
-            { title: "Magic Edit", desc: "Brush over an area and describe a replacement", effect: "AI swaps clothing, objects, or backgrounds in photos." },
-            { title: "Brand Kit", desc: "Save brand colors, fonts, and logos", effect: "Applies consistent branding across all designs." },
-            { title: "Remove Background", desc: "One-click background remover (Pro feature)", effect: "Instantly cuts out subjects for transparent PNGs." },
-            { title: "Smart Mockups", desc: "Place designs on devices, apparel, or packaging", effect: "Shows your design in real-world contexts." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 15,
-    category: "dev",
-    title: "MDN Web Docs",
-    desc: "The definitive resource for web development standards and references.",
-    tags: ["Reference", "Web", "Free"],
-    url: "https://developer.mozilla.org",
-    details: {
-      sections: [
-        {
-          type: "tips",
-          title: "Usage Tips",
-          items: [
-            { title: "Interactive examples", desc: "Edit code live on MDN pages", effect: "Test HTML/CSS/JS snippets without leaving the browser." },
-            { title: "Compatibility tables", desc: "Check browser support at the bottom of each page", effect: "Knows which browsers support a feature before using it." },
-            { title: "Search filters", desc: "Filter by HTML, CSS, JavaScript, HTTP, APIs", effect: "Narrows results to the exact technology you need." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: 16,
-    category: "terminal",
-    title: "tmux",
-    desc: "Terminal multiplexer — run multiple sessions in one window and detach/reattach.",
-    tags: ["Multiplexer", "CLI", "Productivity"],
-    url: "https://github.com/tmux/tmux",
-    details: {
-      sections: [
-        {
-          type: "commands",
-          title: "Key Bindings (prefix = Ctrl+B by default)",
-          items: [
-            { title: "Prefix + c", desc: "New window", effect: "Opens a fresh terminal window inside tmux." },
-            { title: "Prefix + %", desc: "Split vertical", effect: "Divides the pane left/right." },
-            { title: "Prefix + \"", desc: "Split horizontal", effect: "Divides the pane top/bottom." },
-            { title: "Prefix + arrow keys", desc: "Navigate panes", effect: "Moves focus between split panes." },
-            { title: "Prefix + d", desc: "Detach session", effect: "Leaves the session running in the background." },
-            { title: "tmux attach", desc: "Reattach to a session", effect: "Returns to a previously detached tmux session." },
-          ],
-        },
-      ],
-    },
+    id: "dev",
+    title: "Dev & Server",
+    desc: "npm, python, docker, and general development one-liners.",
+    color: "#ffff00",
   },
 ];
 
-const grid = document.getElementById("grid");
+const ITEMS = {
+  "ai-image": [
+    {
+      title: "Photorealistic Portrait",
+      code: "photorealistic portrait of a person, 85mm lens, f/1.8, soft natural lighting, shallow depth of field, highly detailed skin texture, cinematic color grading, 8k, masterpiece --ar 4:5 --style raw",
+      desc: "Use for lifelike human portraits with camera-lens realism.",
+      platform: "Any AI image generator",
+    },
+    {
+      title: "Cyberpunk Cityscape",
+      code: "cyberpunk cityscape at night, neon signs, rain-slicked streets, volumetric fog, wide angle, cinematic lighting, trending on artstation, hyper-detailed, futuristic --ar 16:9",
+      desc: "Neon-lit dystopian urban scenes.",
+      platform: "Any AI image generator",
+    },
+    {
+      title: "Minimalist Logo",
+      code: "minimalist logo design, flat vector, single color, white background, modern typography, scalable, professional branding, simple geometric shapes",
+      desc: "Clean logo mark suitable for vector export.",
+      platform: "Any AI image generator",
+    },
+    {
+      title: "Studio Ghibli Landscape",
+      code: "studio ghibli style landscape, lush green hills, hand-painted, soft pastel colors, whimsical atmosphere, cozy, detailed background, anime film still",
+      desc: "Soft, hand-drawn anime environment.",
+      platform: "Any AI image generator",
+    },
+    {
+      title: "Cybernetic Samurai",
+      code: "cybernetic samurai warrior, neon armor, katana, futuristic tokyo background, cinematic, highly detailed, digital art, sharp focus, 8k --ar 3:4",
+      desc: "Sci-fi character with traditional Japanese influence.",
+      platform: "Any AI image generator",
+    },
+  ],
+  "ai-text": [
+    {
+      title: "Explain Like I'm 5",
+      code: "Explain [TOPIC] like I'm 5 years old. Use simple analogies, avoid jargon, and keep it under 200 words.",
+      desc: "Break down any complex topic into simple terms.",
+      platform: "Any LLM (ChatGPT, Claude, Llama, etc.)",
+    },
+    {
+      title: "Professional Email",
+      code: "Write a professional email to [RECIPIENT] regarding [SUBJECT]. Keep it under 150 words, polite but direct, with a clear call to action.",
+      desc: "Draft workplace emails quickly.",
+      platform: "Any LLM",
+    },
+    {
+      title: "Code Review",
+      code: "Review the following code for bugs, security issues, and performance problems. Suggest specific optimizations with before/after examples:\n\n[PASTE CODE HERE]",
+      desc: "Get a code audit from an AI.",
+      platform: "Any LLM",
+    },
+    {
+      title: "Article Summary",
+      code: "Summarize the following article into 5 bullet points. Focus on the key takeaways and actionable insights:\n\n[PASTE ARTICLE TEXT]",
+      desc: "Condense long-form content fast.",
+      platform: "Any LLM",
+    },
+    {
+      title: "Roleplay Interviewer",
+      code: "Act as a senior [ROLE] interviewer. Ask me one interview question at a time, wait for my answer, then give feedback before moving to the next question. Start with the first question.",
+      desc: "Practice job interviews with an AI.",
+      platform: "Any LLM",
+    },
+  ],
+  terminal: [
+    {
+      title: "Check HTTP Headers",
+      code: "curl -I https://example.com",
+      desc: "View the HTTP response headers of any website without downloading the body.",
+      platform: "Terminal / Command Line",
+    },
+    {
+      title: "POST JSON to API",
+      code: "curl -X POST -H \"Content-Type: application/json\" -d '{\"key\":\"value\"}' https://api.example.com/endpoint",
+      desc: "Send JSON data to any API endpoint from the terminal.",
+      platform: "Terminal / Command Line",
+    },
+    {
+      title: "Download a File",
+      code: "curl -O https://example.com/file.zip",
+      desc: "Download a file from any URL and save it with the original name.",
+      platform: "Terminal / Command Line",
+    },
+    {
+      title: "Resize Video to 720p",
+      code: "ffmpeg -i input.mp4 -vf \"scale=1280:720\" output.mp4",
+      desc: "Resize any video file to 720p resolution.",
+      platform: "Terminal (ffmpeg)",
+    },
+    {
+      title: "Extract Audio from Video",
+      code: "ffmpeg -i input.mp4 -vn output.mp3",
+      desc: "Pull the audio track out of any video file.",
+      platform: "Terminal (ffmpeg)",
+    },
+    {
+      title: "Compress a Folder",
+      code: "tar -czvf archive.tar.gz /path/to/folder",
+      desc: "Compress any directory into a .tar.gz archive.",
+      platform: "Terminal / Command Line",
+    },
+    {
+      title: "Make Script Executable",
+      code: "chmod +x script.sh",
+      desc: "Give execute permissions to any shell script.",
+      platform: "Terminal / Command Line",
+    },
+    {
+      title: "Find Large Files",
+      code: "du -ah . | sort -rh | head -20",
+      desc: "List the 20 largest files/folders in the current directory.",
+      platform: "Terminal / Command Line",
+    },
+  ],
+  git: [
+    {
+      title: "Initialize Repository",
+      code: "git init",
+      desc: "Start a new git repository in the current folder.",
+      platform: "Git (Terminal)",
+    },
+    {
+      title: "Clone Repository",
+      code: "git clone https://github.com/user/repo.git",
+      desc: "Download a copy of any remote repository to your machine.",
+      platform: "Git (Terminal)",
+    },
+    {
+      title: "Stage and Commit",
+      code: "git add . && git commit -m \"descriptive commit message\"",
+      desc: "Stage all changes and create a commit in one line.",
+      platform: "Git (Terminal)",
+    },
+    {
+      title: "Push to Remote",
+      code: "git push origin main",
+      desc: "Upload local commits to the remote repository (change 'main' to your branch).",
+      platform: "Git (Terminal)",
+    },
+    {
+      title: "Pull Latest Changes",
+      code: "git pull origin main",
+      desc: "Fetch and merge the latest changes from the remote branch.",
+      platform: "Git (Terminal)",
+    },
+    {
+      title: "List All Branches",
+      code: "git branch -a",
+      desc: "Show every local and remote branch in the repository.",
+      platform: "Git (Terminal)",
+    },
+    {
+      title: "View Recent History",
+      code: "git log --oneline -10",
+      desc: "Display the last 10 commit messages in a compact format.",
+      platform: "Git (Terminal)",
+    },
+    {
+      title: "Undo Last Commit (keep changes)",
+      code: "git reset --soft HEAD~1",
+      desc: "Uncommit the last commit but keep all changes staged for editing.",
+      platform: "Git (Terminal)",
+    },
+  ],
+  dev: [
+    {
+      title: "Install npm Package",
+      code: "npm install <package-name>",
+      desc: "Install any package from the npm registry into your project.",
+      platform: "Terminal (npm)",
+    },
+    {
+      title: "Local Web Server",
+      code: "python3 -m http.server 8000",
+      desc: "Start a simple HTTP server in the current folder on port 8000.",
+      platform: "Terminal (Python)",
+    },
+    {
+      title: "Run Docker Container",
+      code: "docker run -it --rm <image-name>",
+      desc: "Run any Docker image interactively and remove it after exit.",
+      platform: "Terminal (Docker)",
+    },
+    {
+      title: "Check Port Usage",
+      code: "lsof -i :3000",
+      desc: "See which process is using port 3000 (macOS/Linux).",
+      platform: "Terminal / Command Line",
+    },
+    {
+      title: "Kill Process on Port",
+      code: "kill -9 $(lsof -t -i:3000)",
+      desc: "Force-kill whatever process is occupying port 3000.",
+      platform: "Terminal / Command Line",
+    },
+  ],
+};
+
+const homeView = document.getElementById("home-view");
+const detailView = document.getElementById("detail-view");
+const catGrid = document.getElementById("cat-grid");
+const itemGrid = document.getElementById("item-grid");
+const detailTitle = document.getElementById("detail-title");
+const detailCount = document.getElementById("detail-count");
+const backBtn = document.getElementById("back-btn");
+const detailSearch = document.getElementById("detail-search");
 const search = document.getElementById("search");
-const chips = document.querySelectorAll(".chip");
 const themeToggle = document.getElementById("theme-toggle");
+const toast = document.getElementById("toast");
 
-// Modal elements
-const modal = document.getElementById("detail-modal");
-const backdrop = document.getElementById("modal-backdrop");
-const closeBtn = document.getElementById("modal-close");
-const modalTitle = document.getElementById("modal-title");
-const modalTags = document.getElementById("modal-tags");
-const modalBody = document.getElementById("modal-body");
-const modalVisit = document.getElementById("modal-visit");
+let currentCategoryId = null;
+let currentDetailQuery = "";
 
-let currentCategory = "all";
-let currentQuery = "";
-let activeTool = null;
+function renderHome() {
+  catGrid.innerHTML = "";
+  let filtered = CATEGORIES;
+  const q = search.value.toLowerCase().trim();
+  if (q) {
+    filtered = CATEGORIES.filter(
+      (c) => c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)
+    );
+  }
+
+  filtered.forEach((cat) => {
+    const itemCount = (ITEMS[cat.id] || []).length;
+    const card = document.createElement("article");
+    card.className = "cat-card";
+    card.style.borderColor = cat.color;
+    card.innerHTML = `
+      <span class="cat-title">${escapeHtml(cat.title)}</span>
+      <span class="cat-desc">${escapeHtml(cat.desc)}</span>
+      <div style="margin-top:14px; font-size:0.8rem; font-weight:900; text-transform:uppercase; color:#cccc00;">${itemCount} items</div>
+    `;
+    card.addEventListener("click", () => openDetail(cat.id));
+    catGrid.appendChild(card);
+  });
+}
+
+function openDetail(categoryId) {
+  currentCategoryId = categoryId;
+  const cat = CATEGORIES.find((c) => c.id === categoryId);
+  detailTitle.textContent = cat.title;
+  currentDetailQuery = "";
+  detailSearch.value = "";
+  renderDetail();
+  homeView.classList.add("hidden");
+  homeView.classList.remove("active");
+  detailView.classList.remove("hidden");
+  detailView.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function renderDetail() {
+  itemGrid.innerHTML = "";
+  const cat = CATEGORIES.find((c) => c.id === currentCategoryId);
+  const items = (ITEMS[currentCategoryId] || []).filter((item) => {
+    const q = currentDetailQuery.toLowerCase();
+    if (!q) return true;
+    return (
+      item.title.toLowerCase().includes(q) ||
+      item.code.toLowerCase().includes(q) ||
+      item.desc.toLowerCase().includes(q) ||
+      item.platform.toLowerCase().includes(q)
+    );
+  });
+
+  detailCount.textContent = `${items.length} item${items.length !== 1 ? "s" : ""}`;
+
+  if (items.length === 0) {
+    itemGrid.innerHTML = `<div class="empty">No items match your search.</div>`;
+    return;
+  }
+
+  items.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "item-card";
+    card.innerHTML = `
+      <span class="item-tag">${escapeHtml(item.platform)}</span>
+      <h3 class="item-title">${escapeHtml(item.title)}</h3>
+      <p class="item-desc">${escapeHtml(item.desc)}</p>
+      <div class="code-block">${escapeHtml(item.code)}</div>
+      <button class="copy-btn" data-code="${escapeHtmlAttr(item.code)}">Copy</button>
+    `;
+    itemGrid.appendChild(card);
+  });
+}
 
 function escapeHtml(str) {
   const div = document.createElement("div");
@@ -471,146 +325,66 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-function formatCategory(cat) {
-  const map = {
-    all: "All",
-    trending: "Trending",
-    "ai-photo": "AI Photo",
-    editing: "Editing",
-    dev: "Developer",
-    terminal: "Terminal",
-  };
-  return map[cat] || cat;
+function escapeHtmlAttr(str) {
+  return str.replace(/"/g, "&quot;");
 }
 
-function render() {
-  grid.innerHTML = "";
-
-  const filtered = TOOLS.filter((t) => {
-    const matchCat = currentCategory === "all" || t.category === currentCategory;
-    const q = currentQuery.toLowerCase();
-    const matchQuery =
-      !q ||
-      t.title.toLowerCase().includes(q) ||
-      t.desc.toLowerCase().includes(q) ||
-      t.tags.some((tag) => tag.toLowerCase().includes(q)) ||
-      (t.details && t.details.sections.some((s) =>
-        s.items.some((i) => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q))
-      ));
-    return matchCat && matchQuery;
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1600);
   });
+}
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="empty">
-        <h3>No tools found</h3>
-        <p>Try a different category or search term.</p>
-      </div>
-    `;
-    return;
+// Navigation
+backBtn.addEventListener("click", () => {
+  detailView.classList.add("hidden");
+  detailView.classList.remove("active");
+  homeView.classList.remove("hidden");
+  homeView.classList.add("active");
+  window.scrollTo(0, 0);
+});
+
+// Search
+search.addEventListener("input", renderHome);
+detailSearch.addEventListener("input", (e) => {
+  currentDetailQuery = e.target.value.toLowerCase().trim();
+  renderDetail();
+});
+
+// Copy delegation
+itemGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".copy-btn");
+  if (btn) {
+    copyToClipboard(btn.dataset.code);
   }
-
-  filtered.forEach((tool) => {
-    const card = document.createElement("article");
-    card.className = "card";
-    card.dataset.category = tool.category;
-    card.style.cursor = "pointer";
-
-    card.innerHTML = `
-      <span class="cat">${formatCategory(tool.category)}</span>
-      <h3>${escapeHtml(tool.title)}</h3>
-      <p>${escapeHtml(tool.desc)}</p>
-      <div class="tags">
-        ${tool.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
-      </div>
-      <div class="card-footer">
-        <span class="card-hint">Click to view commands & tips</span>
-        <a class="card-link" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener">Visit site →</a>
-      </div>
-    `;
-
-    card.addEventListener("click", (e) => {
-      // Only open modal if not clicking the external link
-      if (e.target.closest(".card-link")) return;
-      openModal(tool);
-    });
-
-    grid.appendChild(card);
-  });
-}
-
-function openModal(tool) {
-  activeTool = tool;
-
-  modalTitle.textContent = tool.title;
-  modalTags.innerHTML = tool.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
-  modalVisit.href = tool.url;
-
-  let sectionsHtml = "";
-  tool.details.sections.forEach((section) => {
-    sectionsHtml += `<div class="modal-section">
-      <h3>${escapeHtml(section.title)}</h3>
-      <div class="detail-list">
-        ${section.items.map((item) => `
-          <div class="detail-item">
-            <span class="badge">${escapeHtml(item.type || section.type)}</span>
-            <div class="text">
-              <strong>${escapeHtml(item.title)}</strong>
-              <p>${escapeHtml(item.desc)}</p>
-              ${item.effect ? `<p><strong>Effect:</strong> ${escapeHtml(item.effect)}</p>` : ""}
-            </div>
-          </div>
-        `).join("")}
-      </div>
-    </div>`;
-  });
-
-  modalBody.innerHTML = sectionsHtml;
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeModal() {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  activeTool = null;
-}
-
-chips.forEach((chip) => {
-  chip.addEventListener("click", () => {
-    chips.forEach((c) => c.classList.remove("active"));
-    chip.classList.add("active");
-    currentCategory = chip.dataset.category;
-    render();
-  });
 });
 
-search.addEventListener("input", (e) => {
-  currentQuery = e.target.value.toLowerCase().trim();
-  render();
-});
-
-// Theme toggle
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "dark") document.documentElement.classList.add("dark");
-
+// Theme toggle (inverted brutalist)
 themeToggle.addEventListener("click", () => {
   const isDark = document.documentElement.classList.toggle("dark");
-  localStorage.setItem("theme", isDark ? "dark" : "light");
-  themeToggle.querySelector(".icon").textContent = isDark ? "☀️" : "🌙";
-});
-
-// Modal close handlers
-closeBtn.addEventListener("click", closeModal);
-backdrop.addEventListener("click", closeModal);
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  // In dark mode, swap to white background / black text for contrast play
+  if (isDark) {
+    document.body.style.background = "#ffffff";
+    document.body.style.color = "#000000";
+    document.querySelectorAll(".btn").forEach((b) => {
+      b.style.background = "#ffffff";
+      b.style.color = "#000000";
+      b.style.borderColor = "#000000";
+    });
+  } else {
+    document.body.style.background = "#000000";
+    document.body.style.color = "#ffff00";
+    document.querySelectorAll(".btn").forEach((b) => {
+      b.style.background = "";
+      b.style.color = "";
+      b.style.borderColor = "";
+    });
+  }
+  themeToggle.textContent = isDark ? "☀️" : "🌙";
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Initial render
-render();
+// Init
+renderHome();

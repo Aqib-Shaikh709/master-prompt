@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>master-prompt | Free Tools Hub</title>
+  <title>master-prompt | Brutalist Prompt & Command Hub</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,50 +11,41 @@
     <div class="container nav">
       <div class="logo">master<span>-prompt</span></div>
       <div class="nav-actions">
-        <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode">
-          <span class="icon">🌙</span>
-        </button>
-        <input type="text" id="search" class="search" placeholder="Search tools & commands..." />
+        <button class="btn brutal" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <input type="text" id="search" class="search brutal" placeholder="Search prompts & commands..." />
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container hero-inner">
-      <h1>All the best free tools in one place.</h1>
-      <p>Trending • Gen AI photo generation • Photo & editing • Dev tools • Terminal commands — zero cost, zero sign-up.</p>
-      <div class="chip-group">
-        <button class="chip active" data-category="all">All</button>
-        <button class="chip" data-category="trending">Trending</button>
-        <button class="chip" data-category="ai-photo">AI Photo Gen</button>
-        <button class="chip" data-category="editing">Editing</button>
-        <button class="chip" data-category="dev">Dev</button>
-        <button class="chip" data-category="terminal">Terminal</button>
-      </div>
+  <!-- HOME SCREEN -->
+  <section id="home-view" class="view active">
+    <div class="container hero">
+      <h1>Copy-paste prompts & commands.<br>Zero fluff. Zero cost.</h1>
+      <p class="sub">Full prompts for any AI. Raw commands for terminal, git, dev. Pick a category.</p>
+      <div class="cat-grid" id="cat-grid"></div>
     </div>
   </section>
 
-  <main class="container grid" id="grid"></main>
+  <!-- DETAIL SCREEN (whole new screen) -->
+  <section id="detail-view" class="view hidden">
+    <div class="container detail-container">
+      <div class="detail-header">
+        <button class="btn brutal back" id="back-btn">← Back</button>
+        <h2 id="detail-title">Category</h2>
+        <span class="badge" id="detail-count">0 items</span>
+      </div>
+      <input type="text" id="detail-search" class="search brutal" placeholder="Filter within this category..." />
+      <div class="item-grid" id="item-grid"></div>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> master-prompt. Free tools for everyone.</p>
+      <p>&copy; <span id="year"></span> master-prompt. Copy. Paste. Build.</p>
     </div>
   </footer>
 
-  <!-- Detail modal -->
-  <div class="modal" id="detail-modal" aria-hidden="true">
-    <div class="modal-backdrop" id="modal-backdrop"></div>
-    <div class="modal-content" id="modal-content">
-      <button class="modal-close" id="modal-close" aria-label="Close details">&times;</button>
-      <div class="modal-header">
-        <h2 id="modal-title"></h2>
-        <div class="modal-tags" id="modal-tags"></div>
-        <a class="modal-visit" id="modal-visit" target="_blank" rel="noopener">Visit official site →</a>
-      </div>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
-  </div>
+  <div id="toast">Copied to clipboard</div>
 
   <script src="script.js"></script>
 </body>
