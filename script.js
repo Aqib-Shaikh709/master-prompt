@@ -263,7 +263,7 @@ function renderHome() {
     card.innerHTML = `
       <span class="cat-title">${escapeHtml(cat.title)}</span>
       <span class="cat-desc">${escapeHtml(cat.desc)}</span>
-      <div style="margin-top:14px; font-size:0.8rem; font-weight:900; text-transform:uppercase; color:#cccc00;">${itemCount} items</div>
+      <span class="cat-count">${itemCount} items</span>
     `;
     card.addEventListener("click", () => openDetail(cat.id));
     catGrid.appendChild(card);

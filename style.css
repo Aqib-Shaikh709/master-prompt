@@ -28,15 +28,66 @@ a {
   padding: 0 24px;
 }
 
-h1, h2, h3 {
+/* ================= TYPOGRAPHY SCALE ================= */
+h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+h2 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -1px;
+  line-height: 1.1;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-button, input, select, textarea {
-  font-family: inherit;
+h3 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+}
+
+p, span, label {
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  letter-spacing: 0.2px;
+}
+
+.sub {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  letter-spacing: -0.3px;
+}
+
+.btn, .search, .copy-btn, .platform-btn {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logo {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.badge, .cat-title, .item-tag, .item-title, .item-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
 /* ================= BRUTALIST BUTTONS ================= */
@@ -50,8 +101,6 @@ button, input, select, textarea {
   border: 4px solid #ffff00;
   padding: 14px 22px;
   font-size: 1rem;
-  font-weight: 900;
-  text-transform: uppercase;
   cursor: pointer;
   transition: background 0.1s, color 0.1s, border-color 0.1s;
 }
@@ -68,7 +117,7 @@ button, input, select, textarea {
 
 .btn.back {
   padding: 10px 16px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 /* ================= HEADER ================= */
@@ -85,13 +134,6 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   height: 72px;
-}
-
-.logo {
-  font-size: 1.5rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -1px;
 }
 
 .logo span {
@@ -111,9 +153,7 @@ button, input, select, textarea {
   color: #ffff00;
   border: 4px solid #ffff00;
   padding: 12px 16px;
-  font-size: 0.95rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-size: clamp(0.85rem, 2vw, 1rem);
   width: 260px;
 }
 
@@ -128,39 +168,40 @@ button, input, select, textarea {
 
 /* ================= HERO ================= */
 .hero {
-  padding: 80px 0 60px;
+  padding: clamp(60px, 10vw, 100px) 0 clamp(50px, 8vw, 80px);
   text-align: center;
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  margin-bottom: 16px;
-  line-height: 1.05;
+  text-align: center;
+  margin-bottom: clamp(16px, 3vw, 24px);
 }
 
 .sub {
   color: #cccc00;
-  font-size: 1.1rem;
-  margin-bottom: 40px;
   max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto clamp(40px, 6vw, 60px);
+  display: block;
+  text-align: center;
 }
 
 /* ================= CATEGORY GRID ================= */
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
 }
 
 .cat-card {
   background: #0a0a0a;
   border: 4px solid #ffff00;
-  padding: 32px 24px;
+  padding: clamp(24px, 4vw, 32px) clamp(20px, 3vw, 28px);
   text-align: left;
   cursor: pointer;
   transition: background 0.1s, border-color 0.1s, transform 0.1s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .cat-card:hover {
@@ -178,26 +219,33 @@ button, input, select, textarea {
 }
 
 .cat-title {
-  font-size: 1.4rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  margin-bottom: 6px;
   display: block;
+  text-align: left;
 }
 
 .cat-desc {
   color: #cccc00;
-  font-size: 0.85rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   font-weight: 700;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.cat-count {
+  margin-top: auto;
+  font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+  color: #cccc00;
+  text-align: left;
 }
 
 /* ================= DETAIL SCREEN ================= */
 .detail-container {
   max-width: 900px;
   margin: 0 auto;
-  padding-top: 40px;
-  padding-bottom: 80px;
+  padding-top: clamp(32px, 6vw, 48px);
+  padding-bottom: clamp(60px, 10vw, 100px);
 }
 
 .detail-header {
@@ -205,46 +253,45 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   border-bottom: 4px solid #ffff00;
-  padding-bottom: 16px;
-  margin-bottom: 32px;
+  padding-bottom: clamp(16px, 3vw, 24px);
+  margin-bottom: clamp(32px, 5vw, 48px);
   flex-wrap: wrap;
   gap: 16px;
 }
 
 .detail-header h2 {
-  font-size: 2rem;
   margin: 0;
+  text-align: left;
 }
 
 .badge {
   background: #ffff00;
   color: #000000;
-  font-size: 0.85rem;
-  font-weight: 900;
+  font-size: clamp(0.75rem, 1.5vw, 0.85rem);
   padding: 6px 14px;
-  text-transform: uppercase;
+  text-align: center;
 }
 
 .detail-search {
   width: 100%;
   max-width: 400px;
-  margin-top: 12px;
+  margin-top: clamp(12px, 2vw, 16px);
 }
 
 /* ================= ITEM CARDS ================= */
 .item-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 24px;
 }
 
 .item-card {
   background: #0a0a0a;
   border: 4px solid #ffff00;
-  padding: 24px;
+  padding: clamp(20px, 3vw, 24px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: clamp(10px, 2vw, 14px);
   transition: background 0.1s, transform 0.1s;
   position: relative;
   overflow: hidden;
@@ -256,77 +303,75 @@ button, input, select, textarea {
 }
 
 .item-tag {
-  font-size: 0.7rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-size: clamp(0.65rem, 1.5vw, 0.75rem);
   color: #cccc00;
   letter-spacing: 1px;
+  align-self: flex-start;
+  text-align: left;
 }
 
 .item-title {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.15rem;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-size: clamp(1.1rem, 2.5vw, 1.25rem);
   margin: 0;
+  text-align: left;
 }
 
 .item-desc {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.85rem;
   color: #cccc00;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   font-weight: 700;
   margin: 0;
+  text-align: left;
+  line-height: 1.4;
 }
 
 /* Full prompt / command block */
 .code-block {
   background: #000000;
   border: 2px solid #ffff00;
-  padding: 16px;
+  padding: clamp(14px, 2vw, 16px);
   font-family: "Courier New", Courier, monospace;
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   white-space: pre-wrap;
   word-break: break-all;
   color: #ffff00;
   position: relative;
+  margin-bottom: clamp(10px, 2vw, 12px);
+  text-align: left;
 }
 
 .copy-btn {
   position: absolute;
-  top: 10px;
-  right: 12px;
+  top: clamp(10px, 2vw, 12px);
+  right: clamp(10px, 2vw, 14px);
   background: #ffff00;
   color: #000000;
   border: none;
-  padding: 6px 12px;
-  font-size: 0.75rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  padding: clamp(6px, 1vw, 8px) clamp(12px, 2vw, 16px);
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
   cursor: pointer;
+  align-self: flex-start;
 }
 
 .copy-btn:hover {
   background: #000000;
   color: #ffff00;
   border: 2px solid #ffff00;
-  padding: 5px 11px;
+  padding: calc(clamp(6px, 1vw, 8px) - 2px) calc(clamp(12px, 2vw, 16px) - 2px);
 }
 
 .item-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 6px;
+  gap: clamp(8px, 1.5vw, 10px);
+  margin-top: clamp(6px, 1vw, 8px);
 }
 
 .platform-btn {
   background: #000000;
   color: #ffff00;
   border: 3px solid #ffff00;
-  padding: 8px 14px;
-  font-size: 0.75rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  padding: clamp(8px, 1.5vw, 10px) clamp(14px, 2vw, 16px);
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
   cursor: pointer;
   flex: 1;
   text-align: center;
@@ -341,7 +386,7 @@ button, input, select, textarea {
 .empty {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 60px 20px;
+  padding: clamp(60px, 10vw, 80px) 20px;
   color: #cccc00;
 }
 
@@ -353,16 +398,14 @@ button, input, select, textarea {
 /* Toast */
 #toast {
   position: fixed;
-  bottom: 30px;
+  bottom: clamp(30px, 5vw, 40px);
   left: 50%;
   transform: translateX(-50%);
   background: #ffff00;
   color: #000000;
   border: 4px solid #000000;
-  padding: 12px 24px;
-  font-size: 0.9rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  padding: clamp(12px, 2vw, 16px) clamp(24px, 4vw, 32px);
+  font-size: clamp(0.9rem, 2vw, 1rem);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s;
@@ -376,11 +419,12 @@ button, input, select, textarea {
 /* Footer */
 .footer {
   border-top: 4px solid #ffff00;
-  padding: 32px 0;
+  padding: clamp(32px, 5vw, 48px) 0;
   text-align: center;
   color: #cccc00;
-  font-size: 0.85rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 /* Responsive */
@@ -389,16 +433,19 @@ button, input, select, textarea {
     gap: 10px;
   }
   .search {
-    width: 180px;
+    width: 170px;
   }
   .hero {
-    padding: 60px 0 40px;
+    padding: clamp(50px, 8vw, 80px) 0 clamp(40px, 6vw, 60px);
   }
   .detail-header {
     flex-direction: column;
     align-items: flex-start;
   }
   .item-grid {
+    grid-template-columns: 1fr;
+  }
+  .cat-grid {
     grid-template-columns: 1fr;
   }
 }
