@@ -1,9 +1,33 @@
+/* ================= COLOR SCHEME (COLOR THEORY) =================
+   Complementary scheme built from the color wheel:
+   - Primary  : #0066ff (Blue)
+   - Complement: #ff6600 (Orange) — directly opposite blue on the wheel
+   - Background : #000000 (Black)
+   - Surface    : #0a0a0a (Near-black card)
+   - Text       : #ffffff (White)
+   - Muted      : #888888 (Grey)
+   This creates maximum vibration and readability while staying brutalist.
+*/
+:root {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --primary: #0066ff;
+  --primary-glow: #3380ff;
+  --complement: #ff6600;
+  --complement-glow: #ff8533;
+  --text: #ffffff;
+  --text-muted: #888888;
+  --border: #0066ff;
+  --border-complement: #ff6600;
+  --radius: 0 !important;
+}
+
 /* ================= BRUTALIST RESET ================= */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border-radius: 0 !important;
+  border-radius: var(--radius) !important;
 }
 
 html {
@@ -11,8 +35,8 @@ html {
 }
 
 body {
-  background: #000000;
-  color: #ffff00;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Courier New", Courier, monospace;
   line-height: 1.4;
 }
@@ -36,6 +60,7 @@ h1 {
   letter-spacing: -2px;
   line-height: 1.05;
   font-size: clamp(2.5rem, 6vw, 4rem);
+  text-align: left;
 }
 
 h2 {
@@ -45,6 +70,7 @@ h2 {
   letter-spacing: -1px;
   line-height: 1.1;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
+  text-align: left;
 }
 
 h3 {
@@ -54,12 +80,14 @@ h3 {
   letter-spacing: -0.5px;
   line-height: 1.2;
   font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  text-align: left;
 }
 
 p, span, label {
   font-family: "Courier New", Courier, monospace;
   font-size: clamp(0.85rem, 1.5vw, 1rem);
   letter-spacing: 0.2px;
+  text-align: left;
 }
 
 .sub {
@@ -67,6 +95,7 @@ p, span, label {
   font-weight: 700;
   font-size: clamp(1rem, 2vw, 1.2rem);
   letter-spacing: -0.3px;
+  color: var(--text-muted);
 }
 
 .btn, .search, .copy-btn, .platform-btn {
@@ -82,12 +111,14 @@ p, span, label {
   text-transform: uppercase;
   letter-spacing: -1px;
   font-size: clamp(1.25rem, 3vw, 1.75rem);
+  text-align: left;
 }
 
 .badge, .cat-title, .item-tag, .item-title, .item-desc {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 900;
   text-transform: uppercase;
+  text-align: left;
 }
 
 /* ================= BRUTALIST BUTTONS ================= */
@@ -96,9 +127,9 @@ p, span, label {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #000000;
-  color: #ffff00;
-  border: 4px solid #ffff00;
+  background: var(--bg);
+  color: var(--text);
+  border: 4px solid var(--border);
   padding: 14px 22px;
   font-size: 1rem;
   cursor: pointer;
@@ -106,9 +137,9 @@ p, span, label {
 }
 
 .btn:hover {
-  background: #ffff00;
-  color: #000000;
-  border-color: #ffff00;
+  background: var(--primary);
+  color: var(--text);
+  border-color: var(--primary-glow);
 }
 
 .btn:active {
@@ -122,8 +153,8 @@ p, span, label {
 
 /* ================= HEADER ================= */
 .header {
-  border-bottom: 4px solid #ffff00;
-  background: #000000;
+  border-bottom: 4px solid var(--border);
+  background: var(--bg);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -136,9 +167,13 @@ p, span, label {
   height: 72px;
 }
 
+.logo {
+  color: var(--text);
+}
+
 .logo span {
-  color: #000000;
-  background: #ffff00;
+  color: var(--bg);
+  background: var(--primary);
   padding: 0 6px;
 }
 
@@ -149,40 +184,37 @@ p, span, label {
 }
 
 .search {
-  background: #000000;
-  color: #ffff00;
-  border: 4px solid #ffff00;
+  background: var(--surface);
+  color: var(--text);
+  border: 4px solid var(--border);
   padding: 12px 16px;
   font-size: clamp(0.85rem, 2vw, 1rem);
   width: 260px;
 }
 
 .search::placeholder {
-  color: #666000;
+  color: var(--text-muted);
 }
 
 .search:focus {
   outline: none;
-  border-color: #ffff00;
+  border-color: var(--primary-glow);
 }
 
 /* ================= HERO ================= */
 .hero {
   padding: clamp(60px, 10vw, 100px) 0 clamp(50px, 8vw, 80px);
-  text-align: center;
+  text-align: left;
 }
 
 .hero h1 {
-  text-align: center;
   margin-bottom: clamp(16px, 3vw, 24px);
 }
 
 .sub {
-  color: #cccc00;
   max-width: 700px;
-  margin: 0 auto clamp(40px, 6vw, 60px);
+  margin: 0 0 clamp(40px, 6vw, 60px);
   display: block;
-  text-align: center;
 }
 
 /* ================= CATEGORY GRID ================= */
@@ -193,51 +225,46 @@ p, span, label {
 }
 
 .cat-card {
-  background: #0a0a0a;
-  border: 4px solid #ffff00;
+  background: var(--surface);
+  border: 4px solid var(--border);
   padding: clamp(24px, 4vw, 32px) clamp(20px, 3vw, 28px);
-  text-align: left;
   cursor: pointer;
-  transition: background 0.1s, border-color 0.1s, transform 0.1s;
+  transition: background 0.1s, border-color 0.1s, transform 0.1s, color 0.1s;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 .cat-card:hover {
-  background: #ffff00;
-  color: #000000;
+  background: var(--primary);
+  color: var(--bg);
+  border-color: var(--primary-glow);
   transform: translate(-4px, -4px);
 }
 
-.cat-card:hover .cat-title {
-  color: #000000;
-}
-
-.cat-card:hover .cat-desc {
-  color: #000000;
+.cat-card:hover .cat-title,
+.cat-card:hover .cat-desc,
+.cat-card:hover .cat-count {
+  color: var(--bg);
 }
 
 .cat-title {
   font-size: clamp(1.25rem, 3vw, 1.5rem);
   margin-bottom: 6px;
   display: block;
-  text-align: left;
 }
 
 .cat-desc {
-  color: #cccc00;
+  color: var(--text-muted);
   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   font-weight: 700;
-  text-align: left;
   line-height: 1.4;
 }
 
 .cat-count {
   margin-top: auto;
   font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-  color: #cccc00;
-  text-align: left;
+  color: var(--text-muted);
 }
 
 /* ================= DETAIL SCREEN ================= */
@@ -252,7 +279,7 @@ p, span, label {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 4px solid #ffff00;
+  border-bottom: 4px solid var(--border);
   padding-bottom: clamp(16px, 3vw, 24px);
   margin-bottom: clamp(32px, 5vw, 48px);
   flex-wrap: wrap;
@@ -261,12 +288,11 @@ p, span, label {
 
 .detail-header h2 {
   margin: 0;
-  text-align: left;
 }
 
 .badge {
-  background: #ffff00;
-  color: #000000;
+  background: var(--primary);
+  color: var(--bg);
   font-size: clamp(0.75rem, 1.5vw, 0.85rem);
   padding: 6px 14px;
   text-align: center;
@@ -286,66 +312,63 @@ p, span, label {
 }
 
 .item-card {
-  background: #0a0a0a;
-  border: 4px solid #ffff00;
+  background: var(--surface);
+  border: 4px solid var(--border);
   padding: clamp(20px, 3vw, 24px);
   display: flex;
   flex-direction: column;
   gap: clamp(10px, 2vw, 14px);
-  transition: background 0.1s, transform 0.1s;
+  transition: background 0.1s, transform 0.1s, border-color 0.1s;
   position: relative;
   overflow: hidden;
 }
 
 .item-card:hover {
   background: #111111;
+  border-color: var(--primary-glow);
   transform: translate(-4px, -4px);
 }
 
 .item-tag {
   font-size: clamp(0.65rem, 1.5vw, 0.75rem);
-  color: #cccc00;
+  color: var(--complement);
   letter-spacing: 1px;
   align-self: flex-start;
-  text-align: left;
 }
 
 .item-title {
   font-size: clamp(1.1rem, 2.5vw, 1.25rem);
   margin: 0;
-  text-align: left;
 }
 
 .item-desc {
-  color: #cccc00;
+  color: var(--text-muted);
   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   font-weight: 700;
   margin: 0;
-  text-align: left;
   line-height: 1.4;
 }
 
 /* Full prompt / command block */
 .code-block {
-  background: #000000;
-  border: 2px solid #ffff00;
+  background: var(--bg);
+  border: 2px solid var(--border);
   padding: clamp(14px, 2vw, 16px);
   font-family: "Courier New", Courier, monospace;
   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   white-space: pre-wrap;
   word-break: break-all;
-  color: #ffff00;
+  color: var(--text);
   position: relative;
   margin-bottom: clamp(10px, 2vw, 12px);
-  text-align: left;
 }
 
 .copy-btn {
   position: absolute;
   top: clamp(10px, 2vw, 12px);
   right: clamp(10px, 2vw, 14px);
-  background: #ffff00;
-  color: #000000;
+  background: var(--complement);
+  color: var(--bg);
   border: none;
   padding: clamp(6px, 1vw, 8px) clamp(12px, 2vw, 16px);
   font-size: clamp(0.7rem, 1.5vw, 0.8rem);
@@ -354,9 +377,8 @@ p, span, label {
 }
 
 .copy-btn:hover {
-  background: #000000;
-  color: #ffff00;
-  border: 2px solid #ffff00;
+  background: var(--complement-glow);
+  border: 2px solid var(--bg);
   padding: calc(clamp(6px, 1vw, 8px) - 2px) calc(clamp(12px, 2vw, 16px) - 2px);
 }
 
@@ -367,9 +389,9 @@ p, span, label {
 }
 
 .platform-btn {
-  background: #000000;
-  color: #ffff00;
-  border: 3px solid #ffff00;
+  background: var(--bg);
+  color: var(--text);
+  border: 3px solid var(--border);
   padding: clamp(8px, 1.5vw, 10px) clamp(14px, 2vw, 16px);
   font-size: clamp(0.7rem, 1.5vw, 0.8rem);
   cursor: pointer;
@@ -378,8 +400,9 @@ p, span, label {
 }
 
 .platform-btn:hover {
-  background: #ffff00;
-  color: #000000;
+  background: var(--primary);
+  border-color: var(--primary-glow);
+  color: var(--bg);
 }
 
 /* Empty state */
@@ -387,7 +410,7 @@ p, span, label {
   grid-column: 1 / -1;
   text-align: center;
   padding: clamp(60px, 10vw, 80px) 20px;
-  color: #cccc00;
+  color: var(--text-muted);
 }
 
 /* Hidden utility */
@@ -401,9 +424,9 @@ p, span, label {
   bottom: clamp(30px, 5vw, 40px);
   left: 50%;
   transform: translateX(-50%);
-  background: #ffff00;
-  color: #000000;
-  border: 4px solid #000000;
+  background: var(--complement);
+  color: var(--bg);
+  border: 4px solid var(--bg);
   padding: clamp(12px, 2vw, 16px) clamp(24px, 4vw, 32px);
   font-size: clamp(0.9rem, 2vw, 1rem);
   opacity: 0;
@@ -418,10 +441,10 @@ p, span, label {
 
 /* Footer */
 .footer {
-  border-top: 4px solid #ffff00;
+  border-top: 4px solid var(--border);
   padding: clamp(32px, 5vw, 48px) 0;
   text-align: center;
-  color: #cccc00;
+  color: var(--text-muted);
   font-size: clamp(0.8rem, 1.5vw, 0.9rem);
   font-weight: 700;
   letter-spacing: 0.5px;

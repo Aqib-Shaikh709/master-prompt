@@ -259,7 +259,6 @@ function renderHome() {
     const itemCount = (ITEMS[cat.id] || []).length;
     const card = document.createElement("article");
     card.className = "cat-card";
-    card.style.borderColor = cat.color;
     card.innerHTML = `
       <span class="cat-title">${escapeHtml(cat.title)}</span>
       <span class="cat-desc">${escapeHtml(cat.desc)}</span>
