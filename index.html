@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>master-prompt | Free Tools Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="logo">master<span>-prompt</span></div>
+      <div class="nav-actions">
+        <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="icon">🌙</span>
+        </button>
+        <input type="text" id="search" class="search" placeholder="Search tools & commands..." />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>All the best free tools in one place.</h1>
+      <p>Trending • Gen AI photo generation • Photo & editing • Dev tools • Terminal commands — zero cost, zero sign-up.</p>
+      <div class="chip-group">
+        <button class="chip active" data-category="all">All</button>
+        <button class="chip" data-category="trending">Trending</button>
+        <button class="chip" data-category="ai-photo">AI Photo Gen</button>
+        <button class="chip" data-category="editing">Editing</button>
+        <button class="chip" data-category="dev">Dev</button>
+        <button class="chip" data-category="terminal">Terminal</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container grid" id="grid"></main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> master-prompt. Free tools for everyone.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
