@@ -158,12 +158,12 @@ p, span, label, .cat-desc, .item-desc {
   background: var(--theme-primary);
   border-color: var(--theme-primary-glow);
   color: var(--theme-bg);
-  box-shadow: 4px 4px 0px var(--theme-shadow);
+  box-shadow: 6.8px 6.8px 0px var(--theme-shadow);
 }
 
 .btn:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--theme-shadow-btn);
+  box-shadow: 3.4px 3.4px 0px var(--theme-shadow-btn);
 }
 
 .btn.back {
@@ -247,7 +247,7 @@ p, span, label, .cat-desc, .item-desc {
   display: flex;
   flex-direction: column;
   gap: var(--space-10);
-  box-shadow: 4px 4px 0px var(--theme-shadow);
+  box-shadow: 6.8px 6.8px 0px var(--theme-shadow);
 }
 
 .cat-card:hover {
@@ -255,7 +255,7 @@ p, span, label, .cat-desc, .item-desc {
   color: var(--theme-bg);
   border-color: var(--theme-primary-glow);
   transform: translate(-4px, -4px);
-  box-shadow: 8px 8px 0px var(--theme-shadow);
+  box-shadow: 13.6px 13.6px 0px var(--theme-shadow);
 }
 
 .cat-card:hover .cat-title,
@@ -341,14 +341,14 @@ p, span, label, .cat-desc, .item-desc {
   transition: background 0.1s, transform 0.1s, border-color 0.1s, box-shadow 0.1s;
   position: relative;
   overflow: hidden;
-  box-shadow: 4px 4px 0px var(--theme-shadow);
+  box-shadow: 6.8px 6.8px 0px var(--theme-shadow);
 }
 
 .item-card:hover {
   background: #1a1a1a;
   border-color: var(--theme-primary-glow);
   transform: translate(-4px, -4px);
-  box-shadow: 8px 8px 0px var(--theme-shadow);
+  box-shadow: 13.6px 13.6px 0px var(--theme-shadow);
 }
 
 html.light .item-card:hover {
@@ -389,7 +389,7 @@ html.light .item-card:hover {
   color: var(--theme-text);
   position: relative;
   margin-bottom: var(--space-12);
-  box-shadow: 2px 2px 0px var(--theme-shadow-btn);
+  box-shadow: 3.4px 3.4px 0px var(--theme-shadow-btn);
 }
 
 .copy-btn {
@@ -402,7 +402,7 @@ html.light .item-card:hover {
   padding: var(--space-6) var(--space-12);
   font-size: clamp(0.7rem, 1.5vw, 0.8rem);
   cursor: pointer;
-  box-shadow: 2px 2px 0px var(--theme-shadow-btn);
+  box-shadow: 3.4px 3.4px 0px var(--theme-shadow-btn);
 }
 
 .copy-btn:hover {
@@ -426,7 +426,7 @@ html.light .item-card:hover {
   cursor: pointer;
   flex: 1;
   text-align: center;
-  box-shadow: 2px 2px 0px var(--theme-shadow-btn);
+  box-shadow: 3.4px 3.4px 0px var(--theme-shadow-btn);
 }
 
 .platform-btn:hover {
