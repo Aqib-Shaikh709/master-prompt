@@ -345,25 +345,8 @@ itemGrid.addEventListener("click", (e) => {
 });
 
 themeToggle.addEventListener("click", () => {
-  const isDark = document.documentElement.classList.toggle("dark");
-  if (isDark) {
-    document.body.style.background = "#ffffff";
-    document.body.style.color = "#000000";
-    document.querySelectorAll(".btn").forEach((b) => {
-      b.style.background = "#ffffff";
-      b.style.color = "#000000";
-      b.style.borderColor = "#000000";
-    });
-  } else {
-    document.body.style.background = "#000000";
-    document.body.style.color = "#ffff00";
-    document.querySelectorAll(".btn").forEach((b) => {
-      b.style.background = "";
-      b.style.color = "";
-      b.style.borderColor = "";
-    });
-  }
-  themeToggle.textContent = isDark ? "☀️" : "🌙";
+  const isLight = document.documentElement.classList.toggle("light");
+  themeToggle.textContent = isLight ? "☀️" : "🌙";
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
