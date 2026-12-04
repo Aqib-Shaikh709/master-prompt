@@ -195,15 +195,15 @@ const ITEMS = {
     { title: "List Running Containers", code: "docker ps", desc: "Show currently running containers.", platform: "Docker" },
     { title: "List All Containers", code: "docker ps -a", desc: "Show all containers including stopped ones.", platform: "Docker" },
     { title: "List Docker Images", code: "docker images", desc: "Show all locally stored Docker images.", platform: "Docker" },
-    { title: "Run Container", code: "docker run -it --rm <image>", desc: "Run a container interactively and remove after exit.", platform: "Docker" },
-    { title: "Run Container in Background", code: "docker run -d <image>", desc: "Run a container as a background daemon.", platform: "Docker" },
+    { title: "Run Container", code: "docker run -it --rm ", desc: "Run a container interactively and remove after exit.", platform: "Docker" },
+    { title: "Run Container in Background", code: "docker run -d ", desc: "Run a container as a background daemon.", platform: "Docker" },
     { title: "Stop Container", code: "docker stop <container_id>", desc: "Gracefully stop a running container.", platform: "Docker" },
     { title: "Kill Container", code: "docker kill <container_id>", desc: "Force-stop a container immediately.", platform: "Docker" },
     { title: "Remove Container", code: "docker rm <container_id>", desc: "Delete a stopped container.", platform: "Docker" },
     { title: "Remove Image", code: "docker rmi <image_id>", desc: "Delete a Docker image.", platform: "Docker" },
     { title: "Build Image", code: "docker build -t my-app:1.0 .", desc: "Build a Docker image from a Dockerfile.", platform: "Docker" },
-    { title: "Pull Image", code: "docker pull <image>", desc: "Download an image from a registry.", platform: "Docker" },
-    { title: "Push Image", code: "docker push <image>", desc: "Upload an image to a registry.", platform: "Docker" },
+    { title: "Pull Image", code: "docker pull ", desc: "Download an image from a registry.", platform: "Docker" },
+    { title: "Push Image", code: "docker push ", desc: "Upload an image to a registry.", platform: "Docker" },
     { title: "View Container Logs", code: "docker logs <container_id>", desc: "Show the output logs of a container.", platform: "Docker" },
     { title: "Follow Container Logs", code: "docker logs -f <container_id>", desc: "Stream container logs in real-time.", platform: "Docker" },
     { title: "Execute Command in Container", code: "docker exec -it <container_id> bash", desc: "Run a command inside a running container.", platform: "Docker" },
@@ -213,10 +213,10 @@ const ITEMS = {
     { title: "List Docker Networks", code: "docker network ls", desc: "Show all Docker networks.", platform: "Docker" },
     { title: "List Docker Volumes", code: "docker volume ls", desc: "Show all Docker volumes.", platform: "Docker" },
     { title: "Prune Unused Resources", code: "docker system prune -a", desc: "Remove all unused containers, images, networks.", platform: "Docker" },
-    { title: "Run Container with Port Mapping", code: "docker run -p 8080:80 <image>", desc: "Map host port 8080 to container port 80.", platform: "Docker" },
-    { title: "Run Container with Volume", code: "docker run -v /host/path:/container/path <image>", desc: "Mount a host directory into a container.", platform: "Docker" },
-    { title: "Name a Container", code: "docker run --name my-container <image>", desc: "Assign a custom name to a container.", platform: "Docker" },
-    { title: "Set Environment Variable", code: "docker run -e VAR=value <image>", desc: "Pass environment variables to a container.", platform: "Docker" },
+    { title: "Run Container with Port Mapping", code: "docker run -p 8080:80 ", desc: "Map host port 8080 to container port 80.", platform: "Docker" },
+    { title: "Run Container with Volume", code: "docker run -v /host/path:/container/path ", desc: "Mount a host directory into a container.", platform: "Docker" },
+    { title: "Name a Container", code: "docker run --name my-container ", desc: "Assign a custom name to a container.", platform: "Docker" },
+    { title: "Set Environment Variable", code: "docker run -e VAR=value ", desc: "Pass environment variables to a container.", platform: "Docker" },
   ],
 
   // ================= KUBERNETES (25+) =================
@@ -359,6 +359,8 @@ const toast = document.getElementById("toast");
 
 let detailCategoryId = null;
 let currentDetailQuery = "";
+let showAll = false;
+const ITEMS_PER_PAGE = 9; // 3 rows x 3 columns
 
 function renderHome() {
   catGrid.innerHTML = "";
@@ -386,6 +388,7 @@ function openDetail(categoryId) {
   detailTitle.textContent = CATEGORIES.find((c) => c.id === categoryId).title;
   currentDetailQuery = "";
   detailSearch.value = "";
+  showAll = false;
   renderDetail();
   homeView.classList.add("hidden");
   homeView.classList.remove("active");
@@ -396,7 +399,7 @@ function openDetail(categoryId) {
 
 function renderDetail() {
   itemGrid.innerHTML = "";
-  const items = (ITEMS[detailCategoryId] || []).filter((item) => {
+  const allItems = (ITEMS[detailCategoryId] || []).filter((item) => {
     const q = currentDetailQuery.toLowerCase();
     if (!q) return true;
     return (
@@ -407,14 +410,17 @@ function renderDetail() {
     );
   });
 
-  detailCount.textContent = `${items.length} item${items.length !== 1 ? "s" : ""}`;
+  const visibleItems = showAll ? allItems : allItems.slice(0, ITEMS_PER_PAGE);
+  const hasMore = !showAll && allItems.length > ITEMS_PER_PAGE;
 
-  if (items.length === 0) {
+  detailCount.textContent = `${allItems.length} item${allItems.length !== 1 ? "s" : ""}`;
+
+  if (allItems.length === 0) {
     itemGrid.innerHTML = `<div class="empty">No items match your search.</div>`;
     return;
   }
 
-  items.forEach((item) => {
+  visibleItems.forEach((item) => {
     const card = document.createElement("article");
     card.className = "item-card";
     card.innerHTML = `
@@ -426,6 +432,20 @@ function renderDetail() {
     `;
     itemGrid.appendChild(card);
   });
+
+  if (hasMore) {
+    const showMoreBtn = document.createElement("button");
+    showMoreBtn.className = "btn brutal show-more-btn";
+    showMoreBtn.textContent = "Show more";
+    showMoreBtn.style.gridColumn = "1 / -1";
+    showMoreBtn.style.justifySelf = "center";
+    showMoreBtn.style.maxWidth = "200px";
+    showMoreBtn.addEventListener("click", () => {
+      showAll = true;
+      renderDetail();
+    });
+    itemGrid.appendChild(showMoreBtn);
+  }
 }
 
 function escapeHtml(str) {
@@ -456,6 +476,7 @@ backBtn.addEventListener("click", () => {
 search.addEventListener("input", renderHome);
 detailSearch.addEventListener("input", (e) => {
   currentDetailQuery = e.target.value.toLowerCase().trim();
+  showAll = false;
   renderDetail();
 });
 
