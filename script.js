@@ -1,19 +1,22 @@
 const CATEGORIES = [
   { id: "ai-image", title: "AI Image Prompts", desc: "Copy-paste prompts for Midjourney, Stable Diffusion, DALL-E, Leonardo, or any AI image generator." },
   { id: "ai-text", title: "AI Text Prompts", desc: "Prompts for ChatGPT, Claude, Llama, or any LLM — writing, coding, summarizing, roleplay." },
+  { id: "ai-code", title: "AI Coding Models", desc: "Every major AI coding model — how to prompt, run, and use them for software development." },
   { id: "terminal", title: "Terminal Commands", desc: "Raw shell commands for curl, ffmpeg, tar, chmod, and general terminal use." },
   { id: "git", title: "Git Commands", desc: "Essential git workflows — init, clone, commit, push, pull, branches, history." },
-  { id: "dev", title: "Dev & Server", desc: "npm, python, docker, and general development one-liners." },
+  { id: "dev", title: "Dev & Server", desc: "npm, python, docker, Node.js, pip, SSH, and general development one-liners." },
   { id: "database", title: "Database Commands", desc: "SQL, MongoDB, Redis, PostgreSQL, MySQL — queries and admin one-liners." },
   { id: "docker", title: "Docker & Containers", desc: "Docker build, run, ps, images, volumes, networks, compose commands." },
   { id: "kubernetes", title: "Kubernetes (kubectl)", desc: "kubectl get, apply, delete, logs, exec, deploy, scale, namespace commands." },
   { id: "aws", title: "AWS Cloud CLI", desc: "AWS CLI — ec2, s3, lambda, iam, cloudwatch, route53, vpc commands." },
-  { id: "cybersecurity", title: "Cybersecurity", desc: "nmap, openssl, netstat, tcpdump, wireshark, hashcat, john the ripper commands." },
+  { id: "cybersecurity", title: "Cybersecurity", desc: "nmap, openssl, netstat, tcpdump, hashcat, john the ripper commands." },
+  { id: "ai-video", title: "AI Video Generation", desc: "Prompts and tools for Runway, Pika, Luma, Sora, Kling, and AI video creation." },
+  { id: "ai-audio", title: "AI Audio & Music", desc: "Prompts and tools for ElevenLabs, Suno, Udio, AIVA, and AI voice/music generation." },
   { id: "flags", title: "CLI Flags Reference", desc: "Common command-line flags — what each flag does across tools." },
 ];
 
 const ITEMS = {
-  // ================= AI IMAGE PROMPTS (25+) =================
+  // ================= AI IMAGE PROMPTS (26) =================
   "ai-image": [
     { title: "Photorealistic Portrait", code: "photorealistic portrait of a person, 85mm lens, f/1.8, soft natural lighting, shallow depth of field, highly detailed skin texture, cinematic color grading, 8k, masterpiece --ar 4:5 --style raw", desc: "Lifelike human portrait with camera-lens realism.", platform: "Midjourney, Stable Diffusion, DALL-E" },
     { title: "Cyberpunk Cityscape", code: "cyberpunk cityscape at night, neon signs, rain-slicked streets, volumetric fog, wide angle, cinematic lighting, trending on artstation, hyper-detailed, futuristic --ar 16:9", desc: "Neon-lit dystopian urban scene.", platform: "Midjourney, Stable Diffusion" },
@@ -43,7 +46,7 @@ const ITEMS = {
     { title: "Vintage Travel Poster", code: "vintage travel poster, 1930s style, tropical beach, bold typography, retro color palette, illustrative", desc: "Classic retro travel advertisement.", platform: "DALL-E, Leonardo.ai" },
   ],
 
-  // ================= AI TEXT PROMPTS (25+) =================
+  // ================= AI TEXT PROMPTS (26) =================
   "ai-text": [
     { title: "Explain Like I'm 5", code: "Explain [TOPIC] like I'm 5 years old. Use simple analogies, avoid jargon, and keep it under 200 words.", desc: "Break down any complex topic into simple terms.", platform: "Any LLM" },
     { title: "Professional Email", code: "Write a professional email to [RECIPIENT] regarding [SUBJECT]. Keep it under 150 words, polite but direct, with a clear call to action.", desc: "Draft workplace emails quickly.", platform: "Any LLM" },
@@ -69,16 +72,60 @@ const ITEMS = {
     { title: "Book Outline", code: "Create a detailed book outline for [GENRE] book about [PREMISE]. Include chapter summaries, character arcs, and plot points.", desc: "Plan book structure with AI.", platform: "Any LLM" },
     { title: "Chord Progression", code: "Suggest a chord progression for [MOOD] song in [KEY] with [GENRE] style. Include Roman numeral analysis.", desc: "Generate music theory ideas.", platform: "Any LLM" },
     { title: "Workout Log Analyzer", code: "Analyze this workout log and suggest improvements for [GOAL]:\n\n[PASTE WORKOUT LOG]", desc: "Get fitness progress insights.", platform: "Any LLM" },
+    { title: "Technical Blog Writer", code: "Write a technical blog post about [TOPIC] for [AUDIENCE]. Include code examples, best practices, and a conclusion. Length: [LENGTH] words.", desc: "Generate developer-focused blog content.", platform: "Any LLM" },
+    { title: "README Generator", code: "Write a professional README.md for a [LANGUAGE] project called [PROJECT NAME]. Include installation, usage, examples, contributing, and license sections.", desc: "Create project documentation.", platform: "Any LLM" },
   ],
 
-  // ================= TERMINAL COMMANDS (25+) =================
+  // ================= AI CODING MODELS (30) =================
+  "ai-code": [
+    { title: "GitHub Copilot Chat", code: "/explain\n\nExplain how this function works:\n\n[PASTE CODE]", desc: "Ask Copilot to explain selected code in plain language.", platform: "VS Code, JetBrains, Neovim" },
+    { title: "GitHub Copilot Fix", code: "/fix\n\nFix the bug in this code:\n\n[PASTE CODE]", desc: "Ask Copilot to suggest bug fixes.", platform: "VS Code, JetBrains" },
+    { title: "GitHub Copilot Tests", code: "/test\n\nGenerate unit tests for:\n\n[PASTE CODE]", desc: "Ask Copilot to write test cases.", platform: "VS Code, JetBrains" },
+    { title: "Cursor Composer", code: "@codebase\n\nRefactor [FEATURE] across the entire codebase. Show me the files that need changing.", desc: "Use Cursor's Composer to edit multiple files at once.", platform: "Cursor" },
+    { title: "Cursor Chat", code: "@docs\n\nHow do I implement [FEATURE] using [LIBRARY]?", desc: "Ask Cursor with documentation context.", platform: "Cursor" },
+    { title: "Claude 3.5 Sonnet Code", code: "Write production-ready [LANGUAGE] code for [FEATURE]. Include error handling, type hints, and comprehensive comments.", desc: "Use Claude for software development tasks.", platform: "Anthropic Console, Slack, Poe" },
+    { title: "GPT-4o Code", code: "Implement [FEATURE] in [LANGUAGE]. Follow best practices, include unit tests, and explain the design decisions.", desc: "Use OpenAI GPT-4o for coding.", platform: "ChatGPT, API" },
+    { title: "Code Llama 70B", code: "You are an expert [LANGUAGE] developer. Write [FEATURE] with optimal performance. Include inline documentation.\n\nRequirements: [REQUIREMENTS]", desc: "Run Meta's Code Llama 70B for complex coding.", platform: "Ollama, Hugging Face, Together AI" },
+    { title: "StarCoder 15B", code: "Generate a [LANGUAGE] function that [DOES WHAT]. Include parameter validation and return type hints.", desc: "Use ServiceNow's StarCoder for code generation.", platform: "Hugging Face, Ollama" },
+    { title: "DeepSeek Coder 33B", code: "Write [LANGUAGE] code to solve [PROBLEM]. Optimize for time and space complexity. Include test cases.", desc: "Use DeepSeek's coding model for algorithms.", platform: "DeepSeek, Ollama, API" },
+    { title: "Codestral (Mistral)", code: "Complete this [LANGUAGE] code snippet:\n\n[PARTIAL CODE]\n\nFollow the existing style and patterns.", desc: "Use Mistral's code-specialized model.", platform: "Mistral API, La Plateforme" },
+    { title: "Qwen2.5-Coder", code: "Implement [FEATURE] in [LANGUAGE] with clean architecture. Include error handling and logging.", desc: "Use Alibaba's Qwen coding model.", platform: "Qwen Chat, API, Ollama" },
+    { title: "Phind CodeLlama", code: "Debug this [LANGUAGE] error:\n\n[ERROR MESSAGE]\n\n[CODE]", desc: "Use Phind's model optimized for debugging.", platform: "Phind, Hugging Face" },
+    { title: "WizardCoder", code: "Write a [LANGUAGE] script to [TASK]. Include comments explaining each step.", desc: "Use WizardLM's code model.", platform: "Hugging Face, Ollama" },
+    { title: "Tabnine Autocomplete", code: "// Write a function to [TASK]\nfunction [NAME]() {", desc: "Let Tabnine autocomplete your code in-editor.", platform: "VS Code, JetBrains, Vim, Emacs" },
+    { title: "Amazon CodeWhisperer", code: "// [DESCRIPTION OF WHAT CODE SHOULD DO]", desc: "Use CodeWhisperer's inline suggestions in IDE.", platform: "VS Code, JetBrains, CLI" },
+    { title: "Sourcegraph Cody", code: "@repo\n\nFind all places where [FUNCTION] is used and suggest a refactor.", desc: "Use Cody with full repository context.", platform: "VS Code, JetBrains, Web" },
+    { title: "Replit Ghostwriter", code: "Explain this code and suggest improvements:\n\n[PASTE CODE]", desc: "Use Ghostwriter in Replit IDE.", platform: "Replit" },
+    { title: "Aider CLI", code: "aider --add [FILE].py\n\nRefactor [FILE] to use [PATTERN].", desc: "Use Aider for terminal-based AI pair programming.", platform: "Terminal (pip install aider-chat)" },
+    { title: "Continue.dev", code: "@codebase\n\nHow does authentication work in this project?", desc: "Use Continue as an open-source AI coding assistant.", platform: "VS Code, JetBrains" },
+    { title: "Ollama Run Model", code: "ollama run codellama:70b\n\nWrite a Python function to [TASK]", desc: "Run coding models locally with Ollama.", platform: "Terminal (Ollama)" },
+    { title: "Ollama List Models", code: "ollama list", desc: "See all models downloaded locally.", platform: "Terminal (Ollama)" },
+    { title: "Ollama Pull Model", code: "ollama pull deepseek-coder:33b", desc: "Download a coding model to run locally.", platform: "Terminal (Ollama)" },
+    { title: "LM Studio", code: "Load a GGUF coding model (e.g., Code Llama, Qwen) and chat in the UI.", desc: "Run local LLMs with a GUI.", platform: "LM Studio (Desktop)" },
+    { title: "Hugging Face Inference", code: "curl -X POST https://api-inference.huggingface.co/models/codellama/CodeLlama-70b-Instruct-hf -H \"Authorization: Bearer $HF_TOKEN\" -H \"Content-Type: application/json\" -d '{\"inputs\": \"def hello(): pass\"}'", desc: "Query coding models via Hugging Face API.", platform: "Hugging Face API" },
+    { title: "Together AI Code", code: "curl https://api.together.xyz/v1/chat/completions -H \"Authorization: Bearer $TOGETHER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"codellama/CodeLlama-70b-Instruct-hf\", \"messages\": [{\"role\": \"user\", \"content\": \"Write a Python scraper\"}]}'", desc: "Use Together AI's inference API for code models.", platform: "Together AI API" },
+    { title: "Anyscale Endpoints", code: "curl https://api.endpoints.anyscale.com/v1/chat/completions -H \"Authorization: Bearer $ANYSCALE_TOKEN\" -d '{\"model\": \"codellama-70b-instruct\", \"messages\": [{\"role\": \"user\", \"content\": \"Refactor this code\"}]}'", desc: "Run open-source models via Anyscale.", platform: "Anyscale API" },
+    { title: "Gemini Code Assist", code: "/generate\n\nCreate a [LANGUAGE] module for [FEATURE] with tests.", desc: "Use Google's Gemini for coding assistance.", platform: "Android Studio, Firebase, Web" },
+    { title: "Amazon Q Developer", code: "/dev\n\nGenerate unit tests for the [SERVICE] Lambda function.", desc: "Use AWS's AI coding assistant.", platform: "VS Code, JetBrains, CLI" },
+    { title: "Codeium", code: "// Implement [FEATURE] using [LANGUAGE]\n// Requirements: [REQS]", desc: "Use Codeium's free AI autocomplete.", platform: "VS Code, JetBrains, Vim, Emacs" },
+    { title: "Cursor AI Edits", code: "Cmd+K (Mac) / Ctrl+K (Win)\n\nChange [FUNCTION] to use async/await instead of callbacks.", desc: "Use Cursor's inline edit shortcut.", platform: "Cursor" },
+    { title: "Supermaven", code: "// Type naturally and let Supermaven predict the next 50+ lines", desc: "Use Supermaven's fast code autocomplete.", platform: "VS Code, JetBrains" },
+    { title: "FauxPilot", code: "Run locally with self-hosted models for private code completion.", desc: "Open-source GitHub Copilot alternative.", platform: "Local (Docker)" },
+    { title: "Blackbox AI", code: "Ask Blackbox to convert [LANGUAGE] code to [TARGET LANGUAGE].", desc: "Use Blackbox for code translation and generation.", platform: "Web, VS Code" },
+  ],
+
+  // ================= TERMINAL COMMANDS (50+) =================
   "terminal": [
     { title: "Check HTTP Headers", code: "curl -I https://example.com", desc: "View HTTP response headers without downloading the body.", platform: "Terminal" },
     { title: "POST JSON to API", code: "curl -X POST -H \"Content-Type: application/json\" -d '{\"key\":\"value\"}' https://api.example.com/endpoint", desc: "Send JSON data to any API endpoint.", platform: "Terminal" },
     { title: "Download a File", code: "curl -O https://example.com/file.zip", desc: "Download a file from any URL.", platform: "Terminal" },
+    { title: "Resume Download", code: "curl -C - -O https://example.com/largefile.zip", desc: "Resume an interrupted download.", platform: "Terminal" },
+    { title: "Limit Download Rate", code: "curl --limit-rate 100K -O https://example.com/file.zip", desc: "Throttle download speed to 100KB/s.", platform: "Terminal" },
     { title: "Resize Video to 720p", code: "ffmpeg -i input.mp4 -vf \"scale=1280:720\" output.mp4", desc: "Scale any video to 720p resolution.", platform: "ffmpeg" },
     { title: "Extract Audio from Video", code: "ffmpeg -i input.mp4 -vn output.mp3", desc: "Pull the audio track out of a video file.", platform: "ffmpeg" },
+    { title: "Convert Video Format", code: "ffmpeg -i input.mkv -c copy output.mp4", desc: "Remux video to MP4 without re-encoding.", platform: "ffmpeg" },
     { title: "Compress a Folder", code: "tar -czvf archive.tar.gz /path/to/folder", desc: "Compress a directory into a .tar.gz archive.", platform: "Terminal" },
+    { title: "Extract tar.gz", code: "tar -xzvf archive.tar.gz", desc: "Extract a .tar.gz archive.", platform: "Terminal" },
     { title: "Make Script Executable", code: "chmod +x script.sh", desc: "Give execute permissions to a shell script.", platform: "Terminal" },
     { title: "Find Large Files", code: "du -ah . | sort -rh | head -20", desc: "List the 20 largest files/folders in current directory.", platform: "Terminal" },
     { title: "Kill Process by Port", code: "kill -9 $(lsof -t -i:3000)", desc: "Force-kill the process occupying port 3000.", platform: "Terminal" },
@@ -87,7 +134,9 @@ const ITEMS = {
     { title: "List Running Processes", code: "ps aux", desc: "Show all running processes with details.", platform: "Terminal" },
     { title: "Search Files by Name", code: "find . -name \"*.log\"", desc: "Find all files matching a name pattern.", platform: "Terminal" },
     { title: "Search File Contents", code: "grep -r \"pattern\" /path/to/dir", desc: "Search for text inside files recursively.", platform: "Terminal" },
+    { title: "Case-Insensitive Search", code: "grep -ri \"pattern\" /path/to/dir", desc: "Search text ignoring case.", platform: "Terminal" },
     { title: "Check Network Connections", code: "netstat -tulpn", desc: "Show all active network connections and listening ports.", platform: "Terminal" },
+    { title: "Check Open Ports", code: "ss -tulpn", desc: "Display listening ports and socket statistics.", platform: "Terminal" },
     { title: "View System Uptime", code: "uptime", desc: "Show how long the system has been running.", platform: "Terminal" },
     { title: "Who Am I", code: "whoami", desc: "Print the current username.", platform: "Terminal" },
     { title: "Print Working Directory", code: "pwd", desc: "Show the current directory path.", platform: "Terminal" },
@@ -98,10 +147,23 @@ const ITEMS = {
     { title: "Move or Rename Files", code: "mv old_name new_name", desc: "Move or rename files and directories.", platform: "Terminal" },
     { title: "View File Contents", code: "cat filename.txt", desc: "Display the contents of a file.", platform: "Terminal" },
     { title: "Tail Log File", code: "tail -f /var/log/syslog", desc: "Follow a log file in real-time.", platform: "Terminal" },
-    { title: "Check Open Ports", code: "ss -tulpn", desc: "Display listening ports and socket statistics.", platform: "Terminal" },
+    { title: "Head File", code: "head -n 20 filename.txt", desc: "Show the first 20 lines of a file.", platform: "Terminal" },
+    { title: "Count Lines", code: "wc -l filename.txt", desc: "Count the number of lines in a file.", platform: "Terminal" },
+    { title: "Check File Type", code: "file filename", desc: "Identify the type of a file.", platform: "Terminal" },
+    { title: "Change File Owner", code: "chown user:group filename", desc: "Change the owner and group of a file.", platform: "Terminal" },
+    { title: "Symbolic Link", code: "ln -s /path/to/target /path/to/link", desc: "Create a symbolic link.", platform: "Terminal" },
+    { title: "Disk Usage by Directory", code: "du -sh *", desc: "Show size of each item in current directory.", platform: "Terminal" },
+    { title: "Ping Host", code: "ping -c 4 example.com", desc: "Send 4 packets to a host to test connectivity.", platform: "Terminal" },
+    { title: "Trace Route", code: "traceroute example.com", desc: "Show network path to a destination.", platform: "Terminal" },
+    { title: "DNS Lookup", code: "nslookup example.com", desc: "Query DNS records for a domain.", platform: "Terminal" },
+    { title: "Reverse DNS", code: "dig -x 8.8.8.8", desc: "Perform a reverse DNS lookup on an IP.", platform: "Terminal" },
+    { title: "System Monitor", code: "htop", desc: "Interactive process viewer and system monitor.", platform: "Terminal" },
+    { title: "Mount Filesystem", code: "mount /dev/sdb1 /mnt/data", desc: "Mount a storage device to a directory.", platform: "Terminal" },
+    { title: "Unmount Filesystem", code: "umount /mnt/data", desc: "Unmount a mounted storage device.", platform: "Terminal" },
+    { title: "Check Mounted Drives", code: "lsblk", desc: "List block devices and mount points.", platform: "Terminal" },
   ],
 
-  // ================= GIT COMMANDS (25+) =================
+  // ================= GIT COMMANDS (30) =================
   "git": [
     { title: "Initialize Repository", code: "git init", desc: "Start a new git repository in the current folder.", platform: "Git" },
     { title: "Clone Repository", code: "git clone https://github.com/user/repo.git", desc: "Download a copy of any remote repository.", platform: "Git" },
@@ -128,9 +190,15 @@ const ITEMS = {
     { title: "Cherry-pick Commit", code: "git cherry-pick <commit-hash>", desc: "Apply a specific commit from another branch.", platform: "Git" },
     { title: "View Commit History Graph", code: "git log --graph --oneline --all", desc: "Visualize the commit history graph.", platform: "Git" },
     { title: "Amend Last Commit", code: "git commit --amend -m \"new message\"", desc: "Modify the most recent commit message or content.", platform: "Git" },
+    { title: "Reset Hard", code: "git reset --hard HEAD~1", desc: "Move HEAD back and discard all changes (destructive).", platform: "Git" },
+    { title: "Show Remote Info", code: "git remote show origin", desc: "Show detailed information about a remote.", platform: "Git" },
+    { title: "Fetch All Remotes", code: "git fetch --all", desc: "Fetch updates from all remotes without merging.", platform: "Git" },
+    { title: "Prune Deleted Branches", code: "git remote prune origin", desc: "Remove local references to deleted remote branches.", platform: "Git" },
+    { title: "Ignore File Temporarily", code: "git update-index --assume-unchanged <file>", desc: "Stop tracking changes to a file temporarily.", platform: "Git" },
+    { title: "List Stashed Changes", code: "git stash list", desc: "Show all stashed changesets.", platform: "Git" },
   ],
 
-  // ================= DEV & SERVER (25+) =================
+  // ================= DEV & SERVER (30) =================
   "dev": [
     { title: "Install npm Package", code: "npm install <package-name>", desc: "Install any package from the npm registry.", platform: "npm" },
     { title: "Install npm Package as Dev Dependency", code: "npm install --save-dev <package-name>", desc: "Install a package only for development.", platform: "npm" },
@@ -157,9 +225,15 @@ const ITEMS = {
     { title: "View Listening Ports", code: "netstat -tlnp", desc: "Show all listening TCP ports.", platform: "Terminal" },
     { title: "Check DNS Resolution", code: "nslookup example.com", desc: "Query DNS records for a domain.", platform: "Terminal" },
     { title: "Trace Route to Host", code: "traceroute example.com", desc: "Show network path to a destination.", platform: "Terminal" },
+    { title: "Yarn Install", code: "yarn install", desc: "Install all dependencies from yarn.lock.", platform: "yarn" },
+    { title: "Yarn Add Package", code: "yarn add <package-name>", desc: "Add a package to dependencies.", platform: "yarn" },
+    { title: "Pnpm Install", code: "pnpm install", desc: "Install dependencies with pnpm.", platform: "pnpm" },
+    { title: "Docker Compose Up", code: "docker-compose up -d", desc: "Start all services defined in compose file.", platform: "Docker Compose" },
+    { title: "Nginx Test Config", code: "nginx -t", desc: "Test Nginx configuration for syntax errors.", platform: "Nginx" },
+    { title: "Systemd Status", code: "systemctl status <service>", desc: "Check the status of a systemd service.", platform: "Linux" },
   ],
 
-  // ================= DATABASE COMMANDS (25+) =================
+  // ================= DATABASE COMMANDS (26) =================
   "database": [
     { title: "List All Databases", code: "SHOW DATABASES;", desc: "Show all databases in MySQL/MariaDB.", platform: "MySQL" },
     { title: "Select Database", code: "USE database_name;", desc: "Switch to a specific database.", platform: "MySQL" },
@@ -189,21 +263,21 @@ const ITEMS = {
     { title: "MySQL Grant Privileges", code: "GRANT ALL PRIVILEGES ON db.* TO 'user'@'localhost';", desc: "Give a user access to a database.", platform: "MySQL" },
   ],
 
-  // ================= DOCKER & CONTAINERS (25+) =================
+  // ================= DOCKER & CONTAINERS (26) =================
   "docker": [
     { title: "Check Docker Version", code: "docker --version", desc: "Show the installed Docker version.", platform: "Docker" },
     { title: "List Running Containers", code: "docker ps", desc: "Show currently running containers.", platform: "Docker" },
     { title: "List All Containers", code: "docker ps -a", desc: "Show all containers including stopped ones.", platform: "Docker" },
     { title: "List Docker Images", code: "docker images", desc: "Show all locally stored Docker images.", platform: "Docker" },
-    { title: "Run Container", code: "docker run -it --rm ", desc: "Run a container interactively and remove after exit.", platform: "Docker" },
-    { title: "Run Container in Background", code: "docker run -d ", desc: "Run a container as a background daemon.", platform: "Docker" },
+    { title: "Run Container", code: "docker run -it --rm <image-name>", desc: "Run a container interactively and remove after exit.", platform: "Docker" },
+    { title: "Run Container in Background", code: "docker run -d <image-name>", desc: "Run a container as a background daemon.", platform: "Docker" },
     { title: "Stop Container", code: "docker stop <container_id>", desc: "Gracefully stop a running container.", platform: "Docker" },
     { title: "Kill Container", code: "docker kill <container_id>", desc: "Force-stop a container immediately.", platform: "Docker" },
     { title: "Remove Container", code: "docker rm <container_id>", desc: "Delete a stopped container.", platform: "Docker" },
     { title: "Remove Image", code: "docker rmi <image_id>", desc: "Delete a Docker image.", platform: "Docker" },
     { title: "Build Image", code: "docker build -t my-app:1.0 .", desc: "Build a Docker image from a Dockerfile.", platform: "Docker" },
-    { title: "Pull Image", code: "docker pull ", desc: "Download an image from a registry.", platform: "Docker" },
-    { title: "Push Image", code: "docker push ", desc: "Upload an image to a registry.", platform: "Docker" },
+    { title: "Pull Image", code: "docker pull <image-name>", desc: "Download an image from a registry.", platform: "Docker" },
+    { title: "Push Image", code: "docker push <image-name>", desc: "Upload an image to a registry.", platform: "Docker" },
     { title: "View Container Logs", code: "docker logs <container_id>", desc: "Show the output logs of a container.", platform: "Docker" },
     { title: "Follow Container Logs", code: "docker logs -f <container_id>", desc: "Stream container logs in real-time.", platform: "Docker" },
     { title: "Execute Command in Container", code: "docker exec -it <container_id> bash", desc: "Run a command inside a running container.", platform: "Docker" },
@@ -213,13 +287,13 @@ const ITEMS = {
     { title: "List Docker Networks", code: "docker network ls", desc: "Show all Docker networks.", platform: "Docker" },
     { title: "List Docker Volumes", code: "docker volume ls", desc: "Show all Docker volumes.", platform: "Docker" },
     { title: "Prune Unused Resources", code: "docker system prune -a", desc: "Remove all unused containers, images, networks.", platform: "Docker" },
-    { title: "Run Container with Port Mapping", code: "docker run -p 8080:80 ", desc: "Map host port 8080 to container port 80.", platform: "Docker" },
-    { title: "Run Container with Volume", code: "docker run -v /host/path:/container/path ", desc: "Mount a host directory into a container.", platform: "Docker" },
-    { title: "Name a Container", code: "docker run --name my-container ", desc: "Assign a custom name to a container.", platform: "Docker" },
-    { title: "Set Environment Variable", code: "docker run -e VAR=value ", desc: "Pass environment variables to a container.", platform: "Docker" },
+    { title: "Run Container with Port Mapping", code: "docker run -p 8080:80 <image-name>", desc: "Map host port 8080 to container port 80.", platform: "Docker" },
+    { title: "Run Container with Volume", code: "docker run -v /host/path:/container/path <image-name>", desc: "Mount a host directory into a container.", platform: "Docker" },
+    { title: "Name a Container", code: "docker run --name my-container <image-name>", desc: "Assign a custom name to a container.", platform: "Docker" },
+    { title: "Set Environment Variable", code: "docker run -e VAR=value <image-name>", desc: "Pass environment variables to a container.", platform: "Docker" },
   ],
 
-  // ================= KUBERNETES (25+) =================
+  // ================= KUBERNETES (26) =================
   "kubernetes": [
     { title: "Check kubectl Version", code: "kubectl version --client", desc: "Show the kubectl client version.", platform: "kubectl" },
     { title: "Get All Pods", code: "kubectl get pods", desc: "List all pods in the current namespace.", platform: "kubectl" },
@@ -249,7 +323,7 @@ const ITEMS = {
     { title: "Top Pods", code: "kubectl top pods", desc: "Show CPU and memory usage for pods.", platform: "kubectl" },
   ],
 
-  // ================= AWS CLOUD CLI (25+) =================
+  // ================= AWS CLOUD CLI (26) =================
   "aws": [
     { title: "Check AWS Version", code: "aws --version", desc: "Show the AWS CLI version.", platform: "AWS CLI" },
     { title: "List S3 Buckets", code: "aws s3 ls", desc: "Show all S3 buckets in the account.", platform: "AWS CLI" },
@@ -278,7 +352,7 @@ const ITEMS = {
     { title: "Describe Load Balancers", code: "aws elbv2 describe-load-balancers", desc: "Show all ALB/NLB load balancers.", platform: "AWS CLI" },
   ],
 
-  // ================= CYBERSECURITY (25+) =================
+  // ================= CYBERSECURITY (26) =================
   "cybersecurity": [
     { title: "Nmap Quick Scan", code: "nmap -sV <target>", desc: "Scan a target for open ports and service versions.", platform: "nmap" },
     { title: "Nmap Stealth Scan", code: "nmap -sS <target>", desc: "Perform a TCP SYN stealth scan.", platform: "nmap" },
@@ -306,6 +380,66 @@ const ITEMS = {
     { title: "Whois Lookup", code: "whois example.com", desc: "Look up domain registration information.", platform: "whois" },
     { title: "DNS Enumeration", code: "dig example.com ANY", desc: "Query all DNS records for a domain.", platform: "dig" },
     { title: "Reverse DNS Lookup", code: "dig -x 8.8.8.8", desc: "Perform a reverse DNS lookup on an IP.", platform: "dig" },
+  ],
+
+  // ================= AI VIDEO GENERATION (26) =================
+  "ai-video": [
+    { title: "Cinematic Drone Shot", code: "cinematic drone shot flying over snowy mountains, golden hour lighting, 8k, photorealistic, smooth camera movement, highly detailed --ar 16:9", desc: "Aerial landscape video prompt.", platform: "Runway Gen-2, Luma Dream Machine, Kling" },
+    { title: "Cyberpunk Street Scene", code: "cyberpunk rainy street at night, neon signs reflecting on wet pavement, people with umbrellas, volumetric fog, cinematic lighting, 4k --ar 16:9", desc: "Urban sci-fi video scene.", platform: "Runway, Pika, Luma" },
+    { title: "Anime Action Scene", code: "anime style action scene, samurai sword fight, dynamic camera angles, speed lines, vibrant colors, studio ghibli meets ufotable, 8k --ar 16:9", desc: "Animated action sequence.", platform: "Pika, Runway Gen-2, AnimeDiff" },
+    { title: "Product Commercial", code: "professional product commercial for a perfume bottle, liquid splashing around it, studio lighting, slow motion, macro lens, 8k --ar 16:9", desc: "High-end product video.", platform: "Runway, Luma, Kling" },
+    { title: "Nature Time-Lapse", code: "time-lapse of clouds moving over a canyon, sunset to night, stars appearing, milky way, 8k, photorealistic --ar 16:9", desc: "Nature time-lapse video.", platform: "Runway Gen-2, Luma" },
+    { title: "Cybernetic Transformation", code: "cybernetic transformation sequence, human turning into robot, mechanical parts emerging, glowing circuits, sci-fi, 8k --ar 9:16", desc: "Sci-fi transformation video.", platform: "Runway Gen-3, Pika" },
+    { title: "Historical Reenactment", code: "medieval knight walking through a castle courtyard, realistic armor, natural lighting, cinematic, 4k --ar 16:9", desc: "Historical period video scene.", platform: "Luma, Runway, Kling" },
+    { title: "Underwater Exploration", code: "underwater camera moving through a coral reef, colorful fish, sun rays, bubbles, macro, 8k --ar 16:9", desc: "Underwater nature video.", platform: "Runway, Luma Dream Machine" },
+    { title: "Sci-Fi Spaceship", code: "futuristic spaceship flying through a nebula, engine glow, stars, cinematic space scene, 8k --ar 16:9", desc: "Space exploration video.", platform: "Pika, Runway Gen-2" },
+    { title: "Zombie Apocalypse", code: "abandoned city street, overgrown with vines, zombie wandering, fog, post-apocalyptic, cinematic lighting, 4k --ar 16:9", desc: "Horror video scene.", platform: "Runway Gen-3, Pika" },
+    { title: "Cooking Tutorial", code: "chef chopping vegetables, close-up, professional kitchen, bright lighting, 4k, food commercial style --ar 16:9", desc: "Cooking video content.", platform: "Luma, Runway" },
+    { title: "Fashion Show Runway", code: "model walking on fashion runway, strobe lights, audience, high fashion outfit, 8k, cinematic --ar 16:9", desc: "Fashion industry video.", platform: "Runway, Kling" },
+    { title: "Time Travel Portal", code: "swirling time travel portal, electric energy, ancient ruins, sci-fi magic, 8k, highly detailed --ar 9:16", desc: "Fantasy portal video.", platform: "Runway Gen-3, Pika" },
+    { title: "Car Chase Scene", code: "sports car drifting through city streets, tire smoke, night time, action camera, 4k --ar 16:9", desc: "Action car video.", platform: "Runway, Luma" },
+    { title: "Medieval Battle", code: "medieval army charging into battle, swords clashing, dust, epic scale, cinematic, 8k --ar 16:9", desc: "Epic battle scene.", platform: "Runway Gen-3, Kling" },
+    { title: "Cybernetic City", code: "futuristic city with flying cars, holographic advertisements, rain, cyberpunk, 8k --ar 16:9", desc: "Sci-fi city video.", platform: "Pika, Runway" },
+    { title: "Baby Animal", code: "cute baby panda eating bamboo, close-up, soft lighting, 4k, adorable, photorealistic --ar 16:9", desc: "Cute animal video.", platform: "Luma, Runway" },
+    { title: "Volcano Eruption", code: "volcano erupting, lava flowing, smoke, ash, dramatic lighting, 8k --ar 16:9", desc: "Natural disaster video.", platform: "Runway, Kling" },
+    { title: "Neon Dance Club", code: "neon dance club, strobe lights, people dancing, synthwave aesthetic, 4k --ar 16:9", desc: "Nightlife video scene.", platform: "Pika, Runway" },
+    { title: "Ancient Egypt", code: "ancient egyptian pyramid construction, workers moving stone blocks, desert, historical, 4k --ar 16:9", desc: "Historical construction video.", platform: "Luma, Runway" },
+    { title: "Underwater City", code: "futuristic underwater city, glass domes, fish swimming outside, sci-fi, 8k --ar 16:9", desc: "Underwater civilization video.", platform: "Runway Gen-3, Luma" },
+    { title: "Steampunk Invention", code: "steampunk inventor working on a machine, brass gears, steam, workshop, 4k --ar 16:9", desc: "Victorian sci-fi video.", platform: "Runway, Pika" },
+    { title: "Ghost in House", code: "haunted house, ghost floating down hallway, fog, horror, cinematic lighting, 4k --ar 16:9", desc: "Horror video scene.", platform: "Runway Gen-3, Pika" },
+    { title: "Martial Arts", code: "martial arts fight in a dojo, slow motion, dynamic camera, 4k, action --ar 16:9", desc: "Action fight video.", platform: "Runway, Kling" },
+    { title: "Space Station Interior", code: "futuristic space station interior, glowing panels, astronauts working, sci-fi, 8k --ar 16:9", desc: "Space interior video.", platform: "Luma, Runway" },
+  ],
+
+  // ================= AI AUDIO & MUSIC (26) =================
+  "ai-audio": [
+    { title: "Lo-Fi Beat", code: "lo-fi hip hop beat, chill, jazzy chords, vinyl crackle, relaxed tempo 85 BPM, instrumental", desc: "Chill study music generation.", platform: "Suno, Udio, AIVA" },
+    { title: "Epic Orchestral", code: "epic orchestral soundtrack, full orchestra, dramatic strings, percussion, cinematic, 120 BPM", desc: "Movie-style epic music.", platform: "Suno, Udio, AIVA" },
+    { title: "Cyberpunk Synthwave", code: "cyberpunk synthwave, 80s retro, neon, pulsing bass, arpeggiated synths, 128 BPM, instrumental", desc: "Retro-futuristic electronic music.", platform: "Suno, Udio" },
+    { title: "Podcast Intro", code: "professional podcast intro music, upbeat, corporate, clean, 30 seconds, instrumental", desc: "Podcast theme music.", platform: "ElevenLabs, Suno, Udio" },
+    { title: "AI Voiceover", code: "Convert this text to speech: [TEXT]. Voice: professional, calm, American accent.", desc: "Generate AI voice narration.", platform: "ElevenLabs, PlayHT, Murf" },
+    { title: "Cloned Voice", code: "Upload a voice sample and generate speech in that voice: [TEXT]", desc: "Voice cloning for narration.", platform: "ElevenLabs, PlayHT" },
+    { title: "Ambient Soundscape", code: "ambient rain and thunder soundscape, relaxing, 10 minutes, nature sounds", desc: "Relaxing ambient audio.", platform: "AIVA, Suno" },
+    { title: "EDM Drop", code: "EDM festival drop, heavy bass, build-up, energetic, 128 BPM, electronic", desc: "Dance music drop.", platform: "Suno, Udio" },
+    { title: "Jazz Piano", code: "smooth jazz piano, improvisation, coffee shop atmosphere, relaxed, instrumental", desc: "Jazz background music.", platform: "AIVA, Suno" },
+    { title: "Video Game Music", code: "8-bit chiptune video game music, retro, upbeat, loopable, instrumental", desc: "Retro game soundtrack.", platform: "Suno, Udio" },
+    { title: "Meditation Music", code: "meditation music, singing bowls, nature sounds, peaceful, 432 Hz, instrumental", desc: "Mindfulness audio.", platform: "AIVA, Suno" },
+    { title: "Rap Beat", code: "hard hip hop beat, 808 bass, hi-hats, aggressive, 90 BPM, instrumental", desc: "Rap instrumental.", platform: "Suno, Udio" },
+    { title: "AI Song with Lyrics", code: "Write a song about [TOPIC] in the style of [ARTIST]. Include verse, chorus, bridge.", desc: "Generate complete songs with lyrics.", platform: "Suno, Udio" },
+    { title: "Voice Translation", code: "Translate this audio to [LANGUAGE] keeping the original voice and emotion.", desc: "Voice-to-voice translation.", platform: "ElevenLabs, HeyGen" },
+    { title: "Podcast Editor", code: "Remove filler words (um, uh, ah) and awkward pauses from this podcast audio.", desc: "AI podcast editing.", platform: "Descript, Adobe Podcast" },
+    { title: "Noise Removal", code: "Remove background noise from this audio recording while keeping voice clear.", desc: "Audio cleanup.", platform: "Adobe Podcast, Auphonic" },
+    { title: "Text to SFX", code: "Generate sound effect: [DESCRIPTION OF SOUND]. Example: sword unsheathing, glass breaking.", desc: "AI sound effect generation.", platform: "ElevenLabs, ElevenLabs SFX" },
+    { title: "Audio Transcription", code: "Transcribe this audio file to text with timestamps and speaker labels.", desc: "Speech-to-text transcription.", platform: "Whisper, Otter, Rev" },
+    { title: "Music Stem Separation", code: "Separate this song into vocals, drums, bass, and other stems.", desc: "Audio source separation.", platform: "LALAL.AI, Moises, Spleeter" },
+    { title: "Voice Changer", code: "Convert my voice to sound like [CHARACTER/CELEBRITY] in real-time.", desc: "Real-time voice conversion.", platform: "RVC, Voice.ai, MorphVOX" },
+    { title: "Binaural Beats", code: "binaural beats for focus, 40 Hz gamma waves, instrumental, 30 minutes", desc: "Focus-enhancing audio.", platform: "AIVA, Suno" },
+    { title: "Christmas Music", code: "festive christmas music, jingle bells, choir, cheerful, instrumental", desc: "Holiday music generation.", platform: "Suno, Udio" },
+    { title: "Workout Music", code: "high energy workout music, fast tempo, motivational, 140 BPM, electronic", desc: "Gym workout audio.", platform: "Suno, Udio" },
+    { title: "Audio Mastering", code: "Master this audio track for streaming platforms, optimize loudness and EQ.", desc: "AI audio mastering.", platform: "LANDR, eMastered" },
+    { title: "Karaoke Version", code: "Remove vocals from this song to create a karaoke instrumental version.", desc: "Vocal removal.", platform: "LALAL.AI, Moises" },
+    { title: "Voice to Instrument", code: "Convert this vocal melody into a violin performance.", desc: "Voice-to-instrument conversion.", platform: "RVC, Synthesizer V" },
+    { title: "Audio Enhancement", code: "Enhance low-quality audio to 48kHz, reduce hiss, improve clarity.", desc: "Audio upscaling/enhancement.", platform: "Adobe Podcast, Auphonic" },
   ],
 
   // ================= CLI FLAGS SECTION =================
