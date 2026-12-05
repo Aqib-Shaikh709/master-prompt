@@ -1,24 +1,25 @@
 /* ================= DESIGN SYSTEM =================
-   Color theory: Complementary Blue (#0066ff) / Orange (#ff6600)
+   Color theory: Complementary Blue (primary) / Orange-Tangerine (accent)
    Spacing scale: 4, 6, 8, 10, 12, 14, 16, 20, 22, 24, 32, 40, 48, 56, 64 px
    Border: 4px main, 2px code blocks
    Radius: 0 everywhere (brutalist)
-   Shadows: hard offset brutalist shadows, complement the active theme
+   Shadows: hard offset brutalist shadows
 */
 :root {
-  /* Dark theme (default) */
-  --theme-bg: #000000;
-  --theme-surface: #0a0a0a;
-  --theme-text: #ffff00;
-  --theme-text-muted: #cccc00;
-  --theme-primary: #0066ff;
-  --theme-primary-glow: #3380ff;
-  --theme-complement: #ff6600;
-  --theme-complement-glow: #ff8533;
-  --theme-border: #0066ff;
-  --theme-border-code: #0066ff;
-  --theme-shadow: rgba(0, 102, 255, 0.35);
-  --theme-shadow-btn: rgba(0, 102, 255, 0.25);
+  /* Light theme (default) — White / Black with Blue primary & Orange accent */
+  --theme-bg: #ffffff;
+  --theme-surface: #f8fafc;
+  --theme-text: #0f172a;
+  --theme-text-muted: #64748b;
+  --theme-primary: #2563eb;
+  --theme-primary-glow: #3b82f6;
+  --theme-accent: #fb923c;
+  --theme-accent-glow: #fdba74;
+  --theme-border: #0f172a;
+  --theme-border-code: #2563eb;
+  --theme-shadow: rgba(15, 23, 42, 0.25);
+  --theme-shadow-btn: rgba(15, 23, 42, 0.15);
+  --theme-card-hover: #f1f5f9;
 
   --space-4: 4px;
   --space-6: 6px;
@@ -38,20 +39,21 @@
   --radius: 0 !important;
 }
 
-/* Light theme override */
-html.light {
-  --theme-bg: #ffffff;
-  --theme-surface: #f5f5f5;
-  --theme-text: #000000;
-  --theme-text-muted: #333333;
-  --theme-primary: #0044cc;
-  --theme-primary-glow: #0066ff;
-  --theme-complement: #cc3300;
-  --theme-complement-glow: #ff6600;
-  --theme-border: #000000;
-  --theme-border-code: #000000;
-  --theme-shadow: rgba(0, 0, 0, 0.25);
-  --theme-shadow-btn: rgba(0, 0, 0, 0.15);
+/* Dark theme — Deep slate with vibrant blue primary & orange accent */
+html.dark {
+  --theme-bg: #020617;
+  --theme-surface: #0f172a;
+  --theme-text: #f8fafc;
+  --theme-text-muted: #94a3b8;
+  --theme-primary: #3b82f6;
+  --theme-primary-glow: #60a5fa;
+  --theme-accent: #fb923c;
+  --theme-accent-glow: #fdba74;
+  --theme-border: #f8fafc;
+  --theme-border-code: #3b82f6;
+  --theme-shadow: rgba(37, 99, 235, 0.35);
+  --theme-shadow-btn: rgba(37, 99, 235, 0.25);
+  --theme-card-hover: #1e293b;
 }
 
 /* ================= RESET ================= */
@@ -69,7 +71,7 @@ body {
   color: var(--theme-text);
   font-family: "Courier New", Courier, monospace;
   line-height: 1.4;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.3s, color 0.3s;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -346,19 +348,15 @@ p, span, label, .cat-desc, .item-desc {
 }
 
 .item-card:hover {
-  background: #1a1a1a;
+  background: var(--theme-card-hover);
   border-color: var(--theme-primary-glow);
   transform: translate(-4px, -4px);
   box-shadow: 13.6px 13.6px 0px var(--theme-shadow);
 }
 
-html.light .item-card:hover {
-  background: #eaeaea;
-}
-
 .item-tag {
   font-size: clamp(0.65rem, 1.5vw, 0.75rem);
-  color: var(--theme-complement);
+  color: var(--theme-accent);
   letter-spacing: 1px;
   align-self: flex-start;
   padding: 0;
@@ -397,7 +395,7 @@ html.light .item-card:hover {
   position: absolute;
   top: var(--space-16);
   right: var(--space-16);
-  background: var(--theme-complement);
+  background: var(--theme-accent);
   color: var(--theme-bg);
   border: none;
   padding: var(--space-6) var(--space-12);
@@ -407,7 +405,7 @@ html.light .item-card:hover {
 }
 
 .copy-btn:hover {
-  background: var(--theme-complement-glow);
+  background: var(--theme-accent-glow);
   border: 2px solid var(--theme-bg);
   padding: calc(var(--space-6) - 2px) calc(var(--space-12) - 2px);
 }
@@ -453,7 +451,7 @@ html.light .item-card:hover {
   bottom: var(--space-32);
   left: 50%;
   transform: translateX(-50%);
-  background: var(--theme-complement);
+  background: var(--theme-accent);
   color: var(--theme-bg);
   border: 4px solid var(--theme-bg);
   padding: var(--space-12) var(--space-24);

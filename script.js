@@ -622,8 +622,8 @@ itemGrid.addEventListener("click", (e) => {
 });
 
 themeToggle.addEventListener("click", () => {
-  const isLight = document.documentElement.classList.toggle("light");
-  themeToggle.textContent = isLight ? "☀️" : "🌙";
+  const isDark = document.documentElement.classList.toggle("dark");
+  themeToggle.textContent = isDark ? "☀️" : "🌙";
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
